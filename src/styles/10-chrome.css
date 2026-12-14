@@ -1,0 +1,45 @@
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(246, 241, 231, .94); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+@supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(246, 241, 231, .86); backdrop-filter: blur(8px); } }
+.site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgba(14, 26, 38, .5); }
+.site-header__bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ink); }
+.brand__mark { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: var(--gold-soft); font: 500 .95rem var(--font-display); letter-spacing: .06em; box-shadow: inset 0 0 0 1px var(--gold); }
+.brand__text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand__name { font: 500 1.05rem var(--font-display); }
+.brand__role { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 1.5rem; }
+.nav__list { display: flex; gap: 1.35rem; list-style: none; margin: 0; padding: 0; }
+.nav__link { position: relative; padding: .3rem 0; font-size: .9rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+.nav__link:hover::after, .nav__link[aria-current="true"]::after { transform: scaleX(1); }
+.nav__link[aria-current="true"] { color: var(--teal); }
+.nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 50%; width: 2.75rem; height: 2.75rem; color: var(--ink); cursor: pointer; place-items: center; }
+.nav-toggle__close { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__open { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
+
+@media (max-width: 61em) {
+  .nav-toggle { display: grid; }
+  .nav { position: fixed; inset: var(--header-h) 0 0 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem; padding: 2rem var(--gutter); background: var(--ivory); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+  .nav-toggle[aria-expanded="true"] ~ .nav, body.menu-open .nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .nav__list { flex-direction: column; gap: 0; }
+  .nav__link { display: block; padding: 1rem 0; font: 500 1.6rem var(--font-display); border-bottom: 1px solid var(--line); }
+  .nav__link::after { display: none; }
+  .nav__cta { justify-content: center; padding-block: 1rem; }
+  .brand__role { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+
+.site-footer { background: var(--ink); color: #b9c4cc; padding-top: 4rem; font-size: .95rem; }
+.site-footer a { color: #dfe5ea; text-decoration: none; }
+.site-footer a:hover { color: var(--gold); text-decoration: underline; }
+.site-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+@media (min-width: 48em) { .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.site-footer__name { font: 500 1.4rem var(--font-display); color: var(--ivory); margin-bottom: .2rem; }
+.site-footer__title { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.footer-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.footer-nav.social li small { color: #8e9ba5; }
+.site-footer .is-placeholder { color: #8e9ba5; }
+.site-footer__base { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-top: 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line-dark); font-size: .85rem; }
+.site-footer__base p { margin: 0; }
+.to-top { display: inline-flex; align-items: center; gap: .4rem; }

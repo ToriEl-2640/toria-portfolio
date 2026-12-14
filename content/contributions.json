@@ -1,0 +1,11 @@
+{
+  "heading": "What I can contribute",
+  "intro": "Areas where I can add value to a team, a research project or an initiative. These are collaboration areas, not a consultancy offering.",
+  "items": [
+    { "title": "Research and Analysis", "text": "Research support, industry investigation, literature reviews and analytical reports." },
+    { "title": "Finance and Business", "text": "Financial research, business analysis, financial management support and fintech-related work." },
+    { "title": "Blockchain and Technology", "text": "Blockchain research, Web3 documentation, ecosystem analysis and technology communication." },
+    { "title": "Writing and Documentation", "text": "Technical writing, editorial support, research communication and educational content." },
+    { "title": "Digital Product Projects", "text": "Research-led product exploration, prototyping and collaboration on technology initiatives." }
+  ]
+}

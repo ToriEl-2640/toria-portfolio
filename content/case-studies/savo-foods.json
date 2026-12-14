@@ -1,0 +1,35 @@
+{
+  "slug": "savo-foods",
+  "title": "Savo Foods",
+  "kicker": "Case study · Entrepreneurship / Business development / Food innovation",
+  "summary": "A venture concept for premium, hygienically processed, stone-free crayfish powder and convenient seafood seasoning products.",
+  "facts": [
+    { "label": "Type", "value": "Business development project and venture concept" },
+    { "label": "Status", "value": "Concept stage. This is not an established commercial operation." },
+    { "label": "Focus", "value": "Product development, brand strategy, positioning, market research, investor proposal" }
+  ],
+  "links": [],
+  "hero": { "mockup": "savo" },
+  "sections": [
+    {
+      "id": "concept", "heading": "The concept",
+      "blocks": [
+        { "type": "p", "text": "Savo Foods is a food innovation and business concept built around premium, hygienically processed, stone-free crayfish powder and convenient seafood seasoning products." },
+        { "type": "callout", "label": "Honest framing", "text": "Savo Foods is presented as a business development project. It does not claim customers, revenue or commercial scale." }
+      ]
+    },
+    {
+      "id": "work", "heading": "What the project covered",
+      "blocks": [
+        { "type": "list", "items": ["Product development", "Brand strategy", "Business positioning", "Market research", "Investor proposal development", "Digital brand presentation"] },
+        { "type": "todo", "text": "Add what was researched and decided in each area: target customers, competitive landscape, pricing logic, and the structure of the investor proposal. Only include findings that can be documented." }
+      ]
+    },
+    {
+      "id": "link", "heading": "How it connects to my other work",
+      "blocks": [
+        { "type": "p", "text": "The project draws on financial management experience at Rural Farmers Hub, where I worked with agricultural customers across northeastern Nigeria, and on the business and market research skills I am continuing to develop." }
+      ]
+    }
+  ]
+}

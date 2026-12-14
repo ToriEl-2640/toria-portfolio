@@ -1,0 +1,52 @@
+{
+  "slug": "defi-ecological-impact",
+  "title": "Assessing the Ecological Impact of DeFi",
+  "kicker": "Case study · Academic research / Blockchain / Sustainability",
+  "summary": "A postgraduate thesis on the environmental implications of blockchain consensus mechanisms and decentralised finance.",
+  "facts": [
+    { "label": "Programme", "value": "MSc Blockchain Technology and Digital Currencies" },
+    { "label": "Institution", "value": "University of Nicosia" },
+    { "label": "Status", "value": "Coursework and thesis requirements completed" },
+    { "label": "Focus", "value": "Consensus mechanisms, energy consumption, environmental impact" }
+  ],
+  "links": [],
+  "hero": { "mockup": "thesis" },
+  "sections": [
+    {
+      "id": "question", "heading": "Research question",
+      "blocks": [
+        { "type": "p", "text": "The thesis examines the environmental implications of blockchain consensus mechanisms and decentralised finance. Consensus mechanisms decide how a network agrees on transactions and how much computation that requires, which makes them a natural unit of comparison when assessing environmental impact." },
+        { "type": "todo", "text": "Add the exact research question, and any sub-questions, as stated in the thesis." }
+      ]
+    },
+    {
+      "id": "method", "heading": "Research methodology",
+      "blocks": [
+        { "type": "p", "text": "The study is a comparative investigation: blockchain networks are compared on their consensus mechanisms, their energy consumption and their environmental impact." },
+        { "type": "todo", "text": "Describe the research design in more detail: the data sources, the energy and emissions estimates used, the time period covered and the evaluation criteria." }
+      ]
+    },
+    {
+      "id": "selection", "heading": "Literature and network selection",
+      "blocks": [
+        { "type": "todo", "text": "List the networks examined and explain why they were chosen." },
+        { "type": "todo", "text": "Summarise the literature base: the main bodies of existing work the thesis builds on, and any gaps it addresses." }
+      ]
+    },
+    {
+      "id": "analysis", "heading": "Comparative analysis",
+      "blocks": [
+        { "type": "p", "text": "Major research themes in the thesis:" },
+        { "type": "list", "items": ["Consensus mechanisms and what they require", "Energy consumption of blockchain networks", "Environmental impact of those networks", "What this means for decentralised finance built on top of them"] },
+        { "type": "todo", "text": "Describe how the comparison was carried out and present any tables or figures from the thesis." }
+      ]
+    },
+    {
+      "id": "findings", "heading": "Findings and limitations",
+      "blocks": [
+        { "type": "todo", "text": "Add the key findings exactly as stated in the thesis. No findings are shown here until they can be taken from the thesis itself." },
+        { "type": "todo", "text": "Add the limitations the thesis acknowledges, and suggestions for further research." }
+      ]
+    }
+  ]
+}

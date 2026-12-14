@@ -1,0 +1,10 @@
+{
+  "intro": "Capabilities are grouped by evidence. Established means demonstrated in roles, study or published work. Developing means active, hands-on learning.",
+  "categories": [
+    { "id": "finance", "title": "Finance and Business", "icon": "ledger", "description": "A banking and finance foundation applied in a hands-on finance management role.", "established": ["Financial analysis", "Financial management"], "developing": ["Business research", "Market analysis", "Financial technology"] },
+    { "id": "research", "title": "Research and Analysis", "icon": "lens", "description": "Structured investigation, from a literature base to a synthesised argument.", "established": ["Desk research", "Literature review", "Research synthesis"], "developing": ["Industry analysis", "ESG and sustainability research", "Data interpretation"] },
+    { "id": "blockchain", "title": "Blockchain and Web3", "icon": "chain", "description": "Six years of education and community work, plus postgraduate study.", "established": ["Blockchain fundamentals", "DeFi research", "Digital currencies", "Web3 ecosystems", "Blockchain documentation"], "developing": [] },
+    { "id": "writing", "title": "Writing and Communication", "icon": "pen", "description": "Turning technical and analytical material into clear prose.", "established": ["Technical writing", "Research writing", "Editing", "Documentation", "Educational content"], "developing": [] },
+    { "id": "technology", "title": "Technology and Product Development", "icon": "build", "description": "Hands-on product experiments, built with AI-assisted tools and labelled honestly.", "established": [], "developing": ["AI-assisted development", "Digital product experimentation", "Software project development", "Product research", "Technology exploration"] }
+  ]
+}

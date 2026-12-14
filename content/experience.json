@@ -1,0 +1,67 @@
+{
+  "entries": [
+    {
+      "period": "2018–2024",
+      "org": "CryptoTVPlus / MA Media",
+      "role": "Community Manager and Strategist",
+      "theme": "Media · Blockchain",
+      "summary": "Six years building audience, education and community around blockchain and cryptocurrency, making a fast-moving technology understandable to wider audiences.",
+      "contributions": [
+        "Blockchain and cryptocurrency education",
+        "Community development and engagement",
+        "Content strategy and communication",
+        "Making emerging technologies understandable to wider audiences",
+        "Supporting blockchain ecosystem awareness"
+      ]
+    },
+    {
+      "period": "2022",
+      "org": "Rural Farmers Hub",
+      "role": "Finance Manager",
+      "location": "Agricultural customers across northeastern Nigeria",
+      "theme": "Finance · Operations",
+      "summary": "Financial management and business operations for an agricultural business serving customers across northeastern Nigeria.",
+      "contributions": [
+        "Financial management and business operations",
+        "Worked with agricultural customers across northeastern Nigeria",
+        "Contributed to an 85% increase in sales",
+        "Connected financial management with practical business operations"
+      ]
+    },
+    {
+      "period": "2022–2023",
+      "org": "Reach Platform",
+      "role": "Blockchain Documentation Mentor",
+      "theme": "Blockchain · Documentation",
+      "summary": "Mentoring and supporting documentation practice in the blockchain space.",
+      "contributions": [
+        "Blockchain documentation",
+        "Technical communication",
+        "Supporting knowledge development and documentation practices"
+      ]
+    },
+    {
+      "period": "Dates to be added",
+      "org": "Abuja Data School",
+      "role": "Editor / Freelance Writer",
+      "theme": "Writing · Editing",
+      "summary": "Editing and research-based writing on technical and analytical subjects.",
+      "contributions": [
+        "Editing and content development",
+        "Research-based writing",
+        "Communicating technical and analytical subjects"
+      ]
+    }
+  ],
+  "beyond": {
+    "heading": "Beyond the timeline",
+    "intro": "Learning programmes, hackathons and product experiments, drawn from public GitHub history. To be confirmed and expanded.",
+    "items": [
+      { "year": "2020", "title": "ETHLagos hackathon and dApp assignment repositories", "note": "Early Ethereum ecosystem activity.", "url": "https://github.com/ToriEl-2640/ETHLagos_Hackathon" },
+      { "year": "2021", "title": "Ekobits × Tunga training exercises", "note": "Programme exercises.", "url": "https://github.com/ToriEl-2640/Ekobits-and-Tunga-training" },
+      { "year": "2022", "title": "ALX software engineering coursework", "note": "Foundations in programming and systems.", "url": "https://github.com/ToriEl-2640/alx-system_engineering-devops" },
+      { "year": "2023", "title": "Calyptus learning project", "note": "Learning exercise.", "url": "https://github.com/ToriEl-2640/anchor-todo-list" },
+      { "year": "2024–2026", "title": "Product and Web3 experiments", "note": "Prototypes and hackathon builds, listed in Digital Product Experiments.", "url": "case-studies/digital-product-experiments/" }
+    ]
+  }
+}

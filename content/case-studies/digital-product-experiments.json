@@ -1,0 +1,22 @@
+{
+  "slug": "digital-product-experiments",
+  "title": "Digital Product Experiments",
+  "kicker": "Case study · Technology / Product / AI-assisted development",
+  "summary": "Small products, prototypes and hackathon builds made to learn by making. Each carries an honest status label.",
+  "facts": [
+    { "label": "Period", "value": "2024–2026" },
+    { "label": "Approach", "value": "AI-assisted development, mostly in plain JavaScript" },
+    { "label": "Labels", "value": "Working application, Prototype, Hackathon project, Concept" }
+  ],
+  "links": [],
+  "hero": { "mockup": "experiments" },
+  "sections": [
+    {
+      "id": "why", "heading": "Why I build these",
+      "blocks": [
+        { "type": "p", "text": "Understanding a technology is different from knowing what it is like to build with it. These experiments are how I test ideas and develop technical capability. They are labelled by what they actually are, and the code is public." }
+      ]
+    },
+    { "id": "list", "heading": "The experiments", "blocks": [ { "type": "experiments" } ] }
+  ]
+}

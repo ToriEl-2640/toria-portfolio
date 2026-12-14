@@ -1,0 +1,91 @@
+// Static site build: content/*.json + src/components -> dist/
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadContent, ROOT } from './lib/content.mjs';
+import { html } from './lib/html.mjs';
+import { makeCtx, page } from './lib/shell.mjs';
+import * as S from './components/sections.mjs';
+import { caseStudyPage, caseStudyIndex } from './components/casestudy.mjs';
+import { buildPdf } from './lib/pdf.mjs';
+
+const DIST = path.join(ROOT, 'dist');
+const content = loadContent();
+const { site } = content;
+const write = (rel, data) => { const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
+
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
+
+// CSS and JS
+const cssDir = path.join(ROOT, 'src/styles');
+write('assets/css/main.css', fs.readdirSync(cssDir).filter((f) => f.endsWith('.css')).sort().map((f) => fs.readFileSync(path.join(cssDir, f), 'utf8')).join('\n'));
+for (const f of fs.readdirSync(path.join(ROOT, 'src/client'))) write(`assets/js/${f}`, fs.readFileSync(path.join(ROOT, 'src/client', f)));
+
+const urls = [];
+
+// Home
+{
+  const ctx = makeCtx(content, '', true);
+  const body = html`${S.hero(ctx)}${S.snapshot(ctx)}${S.about(ctx)}${S.journey(ctx)}${S.expertise(ctx)}${S.portfolio(ctx)}${S.research(ctx)}${S.writing(ctx)}${S.contribute(ctx)}${S.achievements(ctx)}${S.contact(ctx)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.descriptor, url: ctx.abs(''),
+    description: site.description, sameAs: site.social.filter((s) => s.url).map((s) => s.url),
+    knowsAbout: ['Finance', 'Blockchain', 'Decentralised finance', 'Financial technology', 'ESG and sustainability research', 'Technical writing'],
+  };
+  write('index.html', page(ctx, { title: site.title, description: site.description, path: '', body, jsonLd }));
+  urls.push('');
+}
+// Case studies
+{
+  const ctx = makeCtx(content, 'case-studies/', false);
+  write('case-studies/index.html', page(ctx, {
+    title: `Case Studies | ${site.name}`,
+    description: 'Case studies explaining the work behind each project: the problem, planning, decisions, testing and lessons learned.',
+    path: 'case-studies/', body: caseStudyIndex(ctx),
+  }));
+  urls.push('case-studies/');
+  for (const cs of content.caseStudies) {
+    const p = `case-studies/${cs.slug}/`;
+    const c = makeCtx(content, p, false);
+    write(`${p}index.html`, page(c, {
+      title: `${cs.title}: Case Study | ${site.name}`, description: cs.summary, path: p, ogType: 'article', body: caseStudyPage(c, cs),
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: cs.title, description: cs.summary, url: c.abs(p), author: { '@type': 'Person', name: site.name } },
+    }));
+    urls.push(p);
+  }
+}
+// 404
+{
+  const ctx = makeCtx(content, '404.html', false);
+  write('404.html', page(ctx, { title: `Page not found | ${site.name}`, description: 'The page you were looking for does not exist. Return to the home page or browse the case studies.', path: '404.html',
+    body: html`<section class="section"><div class="container narrow"><p class="eyebrow">404</p><h1 class="display">That page isn't here.</h1><p class="lede">It may have moved. Try the home page or the case studies.</p><p><a class="btn btn--primary" href="${ctx.link('#home')}">Back to home</a> <a class="btn btn--outline" href="${ctx.link('case-studies/')}">Case studies</a></p></div></section>` }));
+}
+// SEO files
+const base = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
+const today = new Date().toISOString().slice(0, 10);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.siteUrl}${base}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}${base}sitemap.xml\n`);
+
+// CV (generated from the same verified content)
+{
+  const { experience, achievements, projects } = content;
+  const b = [{ t: 'name', text: site.name, sub: site.descriptor }];
+  const email = site.contact.email;
+  b.push({ t: 'p', text: [email, ...site.social.filter((s) => s.url).map((s) => s.url)].filter(Boolean).join('   ·   ') || 'Contact details to be added' });
+  b.push({ t: 'h', text: 'Profile' }, { t: 'p', text: site.about.paragraphs.slice(0, 1)[0] }, { t: 'p', text: site.hero.intro });
+  b.push({ t: 'h', text: 'Education' });
+  site.about.education.forEach((e) => { b.push({ t: 'role', title: e.award, period: '', sub: e.institution }, { t: 'p', text: e.note }); });
+  b.push({ t: 'h', text: 'Professional experience' });
+  [...experience.entries.filter((e) => !/^Dates/.test(e.period)).reverse(), ...experience.entries.filter((e) => /^Dates/.test(e.period))].forEach((e) => {
+    b.push({ t: 'role', title: `${e.role}, ${e.org}`, period: /^Dates/.test(e.period) ? '' : e.period, sub: e.location || '' });
+    e.contributions.forEach((c) => b.push({ t: 'b', text: c })); b.push({ t: 'gap', n: 5 });
+  });
+  b.push({ t: 'h', text: 'Selected projects' });
+  projects.projects.forEach((p) => { b.push({ t: 'role', title: p.name, period: p.year || '', sub: p.status }, { t: 'p', text: p.description }); });
+  b.push({ t: 'h', text: 'Expertise' });
+  content.expertise.categories.forEach((c) => b.push({ t: 'p', text: `${c.title}: ${[...c.established, ...c.developing.map((d) => d + ' (developing)')].join(', ')}.` }));
+  b.push({ t: 'h', text: 'Achievements' });
+  achievements.groups.filter((g) => g.items.length).forEach((g) => g.items.forEach((i) => b.push({ t: 'b', text: i })));
+  write(site.cv.file, buildPdf(b, { title: `${site.name} CV`, author: site.name }));
+}
+console.log(`Built ${urls.length + 1} pages into dist/`);

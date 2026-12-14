@@ -1,0 +1,10 @@
+{
+  "groups": [
+    { "title": "Academic", "items": ["BSc Banking and Finance, graduated with Cum Laude distinction", "MSc Blockchain Technology and Digital Currencies (University of Nicosia): coursework and thesis requirements completed", "Thesis: Assessing the Ecological Impact of DeFi"] },
+    { "title": "Professional contributions", "items": ["Contributed to an 85% increase in sales as Finance Manager, Rural Farmers Hub (2022)", "Community Manager and Strategist, CryptoTVPlus / MA Media (2018–2024)", "Blockchain Documentation Mentor, Reach Platform (2022–2023)"] },
+    { "title": "Significant projects", "items": ["Hex & Hollow: a seven-room puzzle game released as a web app and an Android build, with 71 automated tests", "The Archive of the Forgotten: a zero-dependency research workspace, deployed on GitHub Pages"] },
+    { "title": "Certifications", "items": [] },
+    { "title": "Hackathons and competitions", "items": ["Kiroweenscare: built for the Kiroween Hackathon 2025 (Costume Contest category), per the project README", "Hex & Hollow: built to a hackathon theme, Resurrection (Costume Contest category), per project documentation"] }
+  ],
+  "note": "No awards or placements are claimed. Add results here only once they can be linked or documented."
+}

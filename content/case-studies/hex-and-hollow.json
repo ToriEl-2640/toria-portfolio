@@ -1,0 +1,120 @@
+{
+  "slug": "hex-and-hollow",
+  "title": "Hex & Hollow",
+  "kicker": "Case study · Digital product / game development",
+  "summary": "How a hackathon theme became a seven-room puzzle game, from a written specification to a tested web app and an Android build.",
+  "facts": [
+    { "label": "Year", "value": "2026" },
+    { "label": "Role", "value": "Sole author: concept, specification, logic, art, testing, release" },
+    { "label": "Built with", "value": "Plain JavaScript, inline SVG and CSS, WebAudio, Capacitor, GitHub Actions" },
+    { "label": "Tooling", "value": "Kiro Web (AI-assisted, spec-first)" },
+    { "label": "Status", "value": "Released as a web app and an Android build" }
+  ],
+  "links": [
+    { "label": "Play the game", "url": "https://toriel-2640.github.io/hex-and-hollow/" },
+    { "label": "Source on GitHub", "url": "https://github.com/ToriEl-2640/hex-and-hollow" },
+    { "label": "Android build", "url": "https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest" }
+  ],
+  "hero": { "src": "assets/img/hex-and-hollow/overview.png", "alt": "Contact sheet of eleven Hex & Hollow mobile screens: title, mansion map, the seven puzzle rooms, the fully restored mansion and the ending", "width": 1100, "height": 816 },
+  "sections": [
+    {
+      "id": "problem", "heading": "The original problem and idea",
+      "blocks": [
+        { "type": "p", "text": "The hackathon theme was Resurrection. I wanted to take it literally but gently: not horror, but a house that has gone quiet and can be awakened." },
+        { "type": "p", "text": "The design problem was that in many puzzle games the story is decoration: pressing a button changes the scenery. I wanted the opposite. In Hex & Hollow the colour returns to a room, the windows light up and the flowers bloom because the saved game state records that the puzzle has been solved." },
+        { "type": "callout", "label": "The idea in one line", "text": "You are the new caretaker of a dormant magical mansion. Solve one puzzle per room to restore Hollow House." }
+      ]
+    },
+    {
+      "id": "research", "heading": "Research and planning",
+      "blocks": [
+        { "type": "p", "text": "Before writing any game code I wrote a specification: a requirements document, a design document and a task list." },
+        { "type": "list", "items": [
+          "Requirements: ten numbered requirements (R1 to R10) written in the form “when … the system shall …”. For example, R4.2 says the Clock Room has three rounds with exactly one solution each, and R7 covers saving, including a fallback if storage fails.",
+          "Design: a comparison of three approaches (React, a game engine, and plain JavaScript with SVG), with the reasoning for the choice.",
+          "Tasks: five milestones, ticked off only after verification.",
+          "Steering: eight always-on rule files covering product vision, game mechanics, visual design, architecture, coding conventions, testing, accessibility and asset usage."
+        ] },
+        { "type": "p", "text": "The seven rooms were planned as a progression, each with a distinct mechanic, with the final room recombining earlier ones." },
+        { "type": "table", "head": ["Room", "Puzzle"], "rows": [
+          ["Entrance Hall", "Symbol matching (12 tiles)"],
+          ["Clock Room", "Chime sequence deduced from clues (3 rounds)"],
+          ["Forgotten Library", "Rune memory (4 rounds, 3 retries)"],
+          ["Potion Room", "Ordered recipes from clues (3 recipes)"],
+          ["Mirror Chamber", "Rotate mirrors to guide a light beam (3 boards)"],
+          ["Forgotten Garden", "Pathfinding with keys (2 gardens)"],
+          ["Heart of Hollow House", "Three seals combining memory, mirror and potion mechanics"]
+        ] }
+      ]
+    },
+    {
+      "id": "decisions", "heading": "Requirements and technical decisions",
+      "blocks": [
+        { "type": "p", "text": "One rule shaped everything: puzzle logic is pure and separate from the screen. Every puzzle is plain data plus functions, so it can be tested, saved and loaded without a browser." },
+        { "type": "list", "items": [
+          "No framework, no build step, no runtime dependencies. All art is hand-written inline SVG and CSS, and all sound is synthesised in the browser with WebAudio, so there are no third-party assets to license.",
+          "Progress is saved to the browser under one versioned key, with the save data sanitised on load.",
+          "Rewards are designed to be un-farmable: a room pays its base plus its stars, and a replay only pays for improvement over the best result so far.",
+          "The mirror puzzle remembers every state the light beam has visited, so tracing always ends, even on boards that loop.",
+          "Colour is never the only signal. Every symbol also has its own shape, label or pattern, which made the game clearer for everyone."
+        ] }
+      ]
+    },
+    {
+      "id": "development", "heading": "Development process",
+      "blocks": [
+        { "type": "p", "text": "The first version had a dark, moody gothic look. Partway through I redesigned the whole game as a colourful storybook world. Because the logic was separate from the screen and covered by tests, I could redraw every room, button and screen without changing a single puzzle rule, and all 71 tests stayed green." },
+        { "type": "p", "text": "I could not install a 3D library, and it would have been heavy for a puzzle game anyway. Depth comes from CSS 3D instead: room scenes in three parallax layers that follow the pointer or phone tilt, thick flipping tiles and a tilted mansion. It all switches off when a player prefers reduced motion." },
+        { "type": "p", "text": "The working environment was restricted: the package registry and the Android SDK were blocked. I wrote my own seeded property-test helper, and moved the Android build to GitHub Actions, where the game is wrapped with Capacitor, built with Gradle and signed. That build failed twice for real reasons (a rate limit and an over-broad .gitignore), and I fixed both from the logs." },
+        { "type": "gallery", "items": [
+          { "src": "assets/img/hex-and-hollow/01-title.png", "alt": "Title screen", "caption": "Title", "width": 390, "height": 844 },
+          { "src": "assets/img/hex-and-hollow/03-map-start.png", "alt": "Mansion map before any rooms are restored", "caption": "Mansion map, start", "width": 390, "height": 1154 },
+          { "src": "assets/img/hex-and-hollow/04-entrance-matching.png", "alt": "Entrance Hall symbol matching puzzle", "caption": "Entrance Hall", "width": 390, "height": 1100 },
+          { "src": "assets/img/hex-and-hollow/05-clock.png", "alt": "Clock Room puzzle with a list of clues", "caption": "Clock Room", "width": 390, "height": 1221 },
+          { "src": "assets/img/hex-and-hollow/06-library.png", "alt": "Forgotten Library rune memory puzzle", "caption": "Forgotten Library", "width": 390, "height": 1000 },
+          { "src": "assets/img/hex-and-hollow/07-potion.png", "alt": "Potion Room recipe puzzle", "caption": "Potion Room", "width": 390, "height": 1465 },
+          { "src": "assets/img/hex-and-hollow/08-mirror.png", "alt": "Mirror Chamber light beam puzzle", "caption": "Mirror Chamber", "width": 390, "height": 1079 },
+          { "src": "assets/img/hex-and-hollow/09-garden.png", "alt": "Forgotten Garden pathfinding puzzle", "caption": "Forgotten Garden", "width": 390, "height": 1263 },
+          { "src": "assets/img/hex-and-hollow/10-heart.png", "alt": "Heart of Hollow House three seals puzzle", "caption": "Heart of Hollow House", "width": 390, "height": 1100 },
+          { "src": "assets/img/hex-and-hollow/11-map-restored.png", "alt": "Fully restored mansion map", "caption": "Fully restored", "width": 390, "height": 1158 }
+        ] }
+      ]
+    },
+    {
+      "id": "testing", "heading": "Testing and validation",
+      "blocks": [
+        { "type": "p", "text": "There are 71 automated tests, 16 of them property-style tests that run a rule against many generated cases from a seeded generator, printing the failing seed so a failure can be reproduced." },
+        { "type": "list", "items": [
+          "Fair puzzles: the clock and potion puzzles are written as clues, and a test brute-forces every candidate answer to prove each round has exactly one solution. The hardest clock round searches 11,880 sequences and the hardest potion round 2,520 orderings, and each finds exactly one answer.",
+          "Solvable boards: a mirror board with n rotatable mirrors has 2ⁿ arrangements, small enough to check every one, proving each board is solvable and does not start solved.",
+          "Robustness: the beam trace always terminates on 400 randomly generated boards that include loops; random garden walks never enter brambles; corrupt or hostile save data always sanitises into a valid state.",
+          "Structure checks: a validator script enforces that logic code never touches the DOM and that every puzzle module has a test file, and a lint script blocks stray debugging code."
+        ] },
+        { "type": "p", "text": "Unit tests were not enough for a game. Playing it end to end in a real browser found bugs no test would have caught:" },
+        { "type": "list", "items": [
+          "A CSS class-name clash that drew giant shapes in every room",
+          "A board that vanished after the goal was reached",
+          "Symbols that rendered as empty boxes in some fonts",
+          "A hint badge showing before any hint was used",
+          "Confetti lingering on later screens"
+        ] },
+        { "type": "callout", "label": "What is not verified", "text": "I could not hear the audio, install the Android build on a physical phone, or watch the automation hooks fire during the build. The repository says so plainly instead of claiming otherwise. The property tests also passed first time, so I cannot point to a bug they found." }
+      ]
+    },
+    {
+      "id": "outcome", "heading": "Final product and lessons learned",
+      "blocks": [
+        { "type": "p", "text": "The result is a playable seven-room game. It works in the browser, installs as a web app, works offline after the first visit, and ships as an Android build. Without signing secrets configured, the Android release is debug-signed. A Google Play release has not been done." },
+        { "type": "heading", "text": "Lessons" },
+        { "type": "list", "items": [
+          "Rules that a script can check stay true. Guidance written as prose drifted. Guidance backed by a validator, lint or test held for the whole project.",
+          "Deterministic puzzles are a design tool. Proving every puzzle solvable up front removed a whole class of “is this fair?” worries.",
+          "Separating logic from presentation paid for itself when the entire visual direction changed late in the project.",
+          "Accessibility shapes the art. Needing a non-colour signal improved the design."
+        ] },
+        { "type": "heading", "text": "What is next" },
+        { "type": "p", "text": "A signed Google Play release, more rooms and puzzle types, testing on real phones, and custom review agents for puzzle fairness and interface review." }
+      ]
+    }
+  ]
+}

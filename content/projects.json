@@ -1,0 +1,97 @@
+{
+  "projects": [
+    {
+      "slug": "hex-and-hollow",
+      "number": "01",
+      "name": "Hex & Hollow",
+      "category": "Digital Product / Game Development",
+      "year": "2026",
+      "status": "Released: web app and Android build",
+      "description": "A colourful magical puzzle game built around a forgotten mansion whose rooms gradually regain their magic as players solve puzzles.",
+      "problem": "Most puzzle games treat story as decoration. The idea was a game where the restoration of the house is the saved game state, so every colour that returns is earned by solving something.",
+      "contribution": "Concept, requirements, design documentation, game and puzzle logic, interface art, testing and release, built solo with AI-assisted tooling (Kiro Web).",
+      "methods": ["Spec-first development", "Plain JavaScript modules", "Inline SVG and CSS art", "WebAudio", "node:test", "Capacitor", "GitHub Actions"],
+      "highlights": ["Seven interconnected puzzle rooms", "Progressive hints", "Autosaved game progress", "Responsive web experience, installable and offline-capable", "Android application", "Structured requirements and design documentation", "Automated testing: 71 tests"],
+      "media": { "type": "screenshot", "src": "assets/img/hex-and-hollow/13-desktop-title.png", "alt": "Hex & Hollow title screen: a pastel storybook mansion with menu buttons for Begin Your Journey, Continue, How to Play and Settings", "width": 1280, "height": 800 },
+      "links": [
+        { "label": "Play the game", "url": "https://toriel-2640.github.io/hex-and-hollow/" },
+        { "label": "GitHub", "url": "https://github.com/ToriEl-2640/hex-and-hollow" }
+      ],
+      "caseStudy": true
+    },
+    {
+      "slug": "defi-ecological-impact",
+      "number": "02",
+      "name": "Assessing the Ecological Impact of DeFi",
+      "category": "Academic Research / Blockchain / Sustainability",
+      "year": null,
+      "status": "MSc thesis, University of Nicosia",
+      "description": "A postgraduate research project examining the environmental implications of decentralised finance and blockchain technology.",
+      "problem": "Decentralised finance runs on blockchain networks whose consensus mechanisms differ in how much computation, and so energy, they require. The thesis investigates what that means environmentally.",
+      "contribution": "Sole researcher and author of the thesis, completed as part of the MSc in Blockchain Technology and Digital Currencies.",
+      "methods": ["Comparative investigation", "Literature review", "Consensus mechanism analysis", "Energy consumption and environmental impact assessment"],
+      "highlights": ["Comparative investigation of blockchain networks, consensus mechanisms, energy consumption and environmental impact"],
+      "media": { "type": "mockup", "kind": "thesis" },
+      "links": [],
+      "caseStudy": true
+    },
+    {
+      "slug": "savo-foods",
+      "number": "03",
+      "name": "Savo Foods",
+      "category": "Entrepreneurship / Business Development / Food Innovation",
+      "year": null,
+      "status": "Venture concept and business development project",
+      "description": "A food innovation and business concept focused on premium, hygienically processed, stone-free crayfish powder and convenient seafood seasoning products.",
+      "problem": "Crayfish powder is a staple ingredient, but convenience, hygiene and consistency are common concerns. The concept explores a premium, stone-free product positioned for convenience.",
+      "contribution": "Business concept, product positioning, market research, brand strategy, investor proposal and digital brand presentation.",
+      "methods": ["Market research", "Brand strategy", "Business positioning", "Investor proposal development"],
+      "highlights": ["Product development", "Brand strategy", "Business positioning", "Market research", "Investor proposal development", "Digital brand presentation"],
+      "media": { "type": "mockup", "kind": "savo" },
+      "links": [],
+      "caseStudy": true
+    },
+    {
+      "slug": "blockchain-web3-education",
+      "number": "04",
+      "name": "Blockchain and Web3 Education",
+      "category": "Blockchain / Documentation / Community",
+      "year": "2018–2024",
+      "status": "Professional work",
+      "description": "Contributions to blockchain education, technical documentation, community development and ecosystem awareness through CryptoTVPlus and related activities.",
+      "problem": "Blockchain is hard to approach for newcomers, and documentation is often written by builders for builders.",
+      "contribution": "Community strategy and engagement at CryptoTVPlus / MA Media; documentation mentoring at Reach Platform; editing and writing for Abuja Data School.",
+      "methods": ["Community strategy", "Content strategy", "Technical documentation", "Editing"],
+      "highlights": ["Six years of community and education work", "Documentation mentoring", "Editing and research-based writing"],
+      "media": { "type": "mockup", "kind": "education" },
+      "links": [],
+      "caseStudy": true
+    },
+    {
+      "slug": "digital-product-experiments",
+      "number": "05",
+      "name": "Digital Product Experiments",
+      "category": "Technology / Product / AI-assisted development",
+      "year": "2024–2026",
+      "status": "Mix of working applications, prototypes and concepts, each labelled",
+      "description": "A running series of small software products, prototypes and hackathon builds, made to learn by making and to test ideas.",
+      "problem": "Understanding a technology is different from understanding what it is like to build with it.",
+      "contribution": "Concept, product design and AI-assisted implementation.",
+      "methods": ["AI-assisted development", "Vanilla JavaScript", "React", "Solana ecosystem", "Progressive web apps"],
+      "highlights": ["Eight experiments, each with an honest status label", "Public repositories you can inspect"],
+      "media": { "type": "mockup", "kind": "experiments" },
+      "links": [],
+      "caseStudy": true
+    }
+  ],
+  "experiments": [
+    { "name": "The Archive of the Forgotten", "status": "Working application", "year": "2026", "text": "A dark-academia research workspace for recovering, organising and investigating overlooked knowledge. Vanilla JavaScript, no dependencies.", "links": [{ "label": "Live", "url": "https://toriel-2640.github.io/archive-of-the-forgotten/" }, { "label": "GitHub", "url": "https://github.com/ToriEl-2640/archive-of-the-forgotten" }] },
+    { "name": "JobPilot", "status": "Prototype", "year": "2026", "text": "A browser-only tool for refining CVs to Ireland, UK and Canada norms and preparing applications that the user approves before submitting. Data stays in the browser.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/Jobpilot" }] },
+    { "name": "Lila: Your Little Learning Buddy", "status": "Prototype (v0.1)", "year": "2026", "text": "A dependency-free learning app for children. The README lists what works and what is still placeholder, including payments, which are a demo switch only.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/Lila-for-kids" }] },
+    { "name": "InaraVest", "status": "Concept", "year": "2026", "text": "A Solana-powered investment gifting platform concept: celebrate today, invest for tomorrow.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/inaravest" }] },
+    { "name": "Kiroweenscare", "status": "Hackathon project", "year": "2025", "text": "A code-analysis tool that presents common issues as supernatural monsters. Built for the Kiroween Hackathon 2025.", "links": [{ "label": "Live", "url": "https://kiroweenscare.vercel.app" }, { "label": "GitHub", "url": "https://github.com/ToriEl-2640/kiroweenscare" }] },
+    { "name": "BitVibe Assist", "status": "Concept", "year": "2025", "text": "An AI-powered accessibility companion concept, built on Stacks, to help people with disabilities learn and use Bitcoin and Stacks applications.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/bitvibe-assist" }] },
+    { "name": "ChainConnect", "status": "Prototype", "year": "2025", "text": "A decentralised social app concept on Solana with embedded-wallet login, NFT profiles and token-gated communities.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/ChainConnect" }] },
+    { "name": "Gamified Solana Explorer", "status": "Prototype", "year": "2024", "text": "A gamified blockchain explorer and transaction validator for the SOON network.", "links": [{ "label": "GitHub", "url": "https://github.com/ToriEl-2640/Gamified-Solana-Explorer-" }] }
+  ]
+}

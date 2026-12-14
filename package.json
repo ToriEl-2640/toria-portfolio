@@ -1,0 +1,15 @@
+{
+  "name": "victoria-eloho-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal brand and portfolio site. Static, zero runtime dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "images": "node scripts/images.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node src/build.mjs && node scripts/check.mjs"
+  }
+}

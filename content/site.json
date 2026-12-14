@@ -1,0 +1,159 @@
+{
+  "name": "Victoria Eloho",
+  "monogram": "VE",
+  "descriptor": "Finance, blockchain and research professional",
+  "heroDescriptor": "Banking & Finance graduate · MSc Blockchain Technology and Digital Currencies · Researcher, writer and digital product builder",
+  "siteUrl": "https://example.com",
+  "basePath": "/",
+  "language": "en",
+  "locale": "en_GB",
+  "title": "Victoria Eloho | Finance, Blockchain and Research Professional",
+  "description": "Portfolio of Victoria Eloho: finance and blockchain researcher, technical writer and digital product builder. BSc Banking and Finance (Cum Laude), MSc Blockchain Technology and Digital Currencies thesis on the ecological impact of DeFi.",
+  "keywords": [
+    "finance research",
+    "blockchain research",
+    "DeFi",
+    "ESG",
+    "FinTech",
+    "technical writing",
+    "Web3",
+    "portfolio"
+  ],
+  "showPlaceholders": true,
+  "hero": {
+    "eyebrow": "Finance · Research · Emerging technology",
+    "headline": "Researching ideas. Understanding finance. Exploring what technology makes possible.",
+    "intro": "I work at the intersection of finance, research and emerging technology, exploring complex ideas and turning them into practical insights and digital solutions.",
+    "primaryCta": {
+      "label": "Explore My Work",
+      "href": "#portfolio"
+    },
+    "secondaryCta": {
+      "label": "Get in Touch",
+      "href": "#contact"
+    }
+  },
+  "contact": {
+    "email": null,
+    "whatsapp": null,
+    "formEndpoint": null,
+    "reasons": [
+      "Employment opportunity",
+      "Research collaboration",
+      "Consulting or project work",
+      "Partnership",
+      "Writing or editorial work",
+      "Something else"
+    ]
+  },
+  "portrait": null,
+  "cv": {
+    "file": "assets/Victoria-Eloho-CV.pdf",
+    "label": "Download CV"
+  },
+  "social": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ToriEl-2640"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": null
+    },
+    {
+      "id": "profiles",
+      "label": "Professional profiles",
+      "url": null
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Journey",
+      "href": "#journey"
+    },
+    {
+      "label": "Expertise",
+      "href": "#expertise"
+    },
+    {
+      "label": "Portfolio",
+      "href": "#portfolio"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Writing",
+      "href": "#writing"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "snapshot": [
+    {
+      "value": 6,
+      "suffix": " yrs",
+      "label": "Blockchain community and education work",
+      "detail": "CryptoTVPlus / MA Media, 2018–2024"
+    },
+    {
+      "text": "Cum Laude",
+      "label": "BSc Banking and Finance",
+      "detail": "Graduated with distinction"
+    },
+    {
+      "value": 4,
+      "label": "Organisations on the experience timeline",
+      "detail": "Finance, media, blockchain, editorial"
+    },
+    {
+      "value": 6,
+      "label": "Research areas of interest",
+      "detail": "From DeFi to financial inclusion"
+    }
+  ],
+  "about": {
+    "heading": "Curiosity is where my work begins.",
+    "paragraphs": [
+      "I started in banking and finance, where the useful habit was not memorising formulas but asking what a set of numbers is actually saying, and what it leaves out. Graduating with Cum Laude distinction gave me that analytical footing.",
+      "From 2018 I worked in blockchain media and community as a Community Manager and Strategist at CryptoTVPlus / MA Media. The job was to take a young, noisy technology and make it understandable to people who had every reason to be sceptical. Later I mentored on blockchain documentation with Reach Platform, which sharpened a different skill: writing for people who need to build something from what you wrote.",
+      "In 2022 I stepped into a very practical finance role as Finance Manager at Rural Farmers Hub, working with agricultural customers across northeastern Nigeria. It tied financial management to the day-to-day mechanics of selling, and reminded me that analysis only matters if the business can act on it.",
+      "My MSc in Blockchain Technology and Digital Currencies at the University of Nicosia brought these threads together. My thesis, Assessing the Ecological Impact of DeFi, looked at the environmental implications of blockchain consensus mechanisms and decentralised finance.",
+      "More recently I have been building small software products with AI-assisted tools, mostly to learn by making: a puzzle game, a research workspace, a job-application helper. I treat this as a developing capability, and the portfolio labels each project by what it actually is."
+    ],
+    "abilities": [
+      "Research complex subjects from first principles",
+      "Interpret financial and business information",
+      "Understand emerging technologies without the hype",
+      "Write clear, useful documentation",
+      "Connect technical ideas to real-world use",
+      "Approach unfamiliar problems through structured investigation"
+    ],
+    "philosophy": "Understand it well enough to explain it plainly, then build or write something that shows the understanding is real.",
+    "education": [
+      {
+        "award": "MSc Blockchain Technology and Digital Currencies",
+        "institution": "University of Nicosia",
+        "note": "Academic coursework and thesis requirements completed. Thesis: Assessing the Ecological Impact of DeFi."
+      },
+      {
+        "award": "BSc Banking and Finance",
+        "institution": "",
+        "note": "Graduated with Cum Laude distinction."
+      }
+    ]
+  }
+}

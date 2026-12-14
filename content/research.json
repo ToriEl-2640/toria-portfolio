@@ -1,0 +1,32 @@
+{
+  "heading": "Questions worth investigating.",
+  "intro": "Six areas I want to keep researching. The questions are open questions I am interested in, not findings.",
+  "featured": {
+    "slug": "defi-ecological-impact",
+    "title": "Assessing the Ecological Impact of DeFi",
+    "kicker": "Featured research · MSc thesis · University of Nicosia",
+    "summary": "A postgraduate investigation of the environmental implications of blockchain consensus mechanisms and decentralised finance, comparing networks across consensus mechanism, energy consumption and environmental impact.",
+    "facts": [
+      { "label": "Research question", "value": null, "todo": "Add the exact research question from the thesis." },
+      { "label": "Methodology", "value": "Comparative investigation of blockchain networks and their consensus mechanisms." },
+      { "label": "Networks examined", "value": null, "todo": "List the networks compared in the thesis." },
+      { "label": "Major themes", "value": "Consensus mechanisms · Energy consumption · Environmental impact · Decentralised finance" },
+      { "label": "Key findings", "value": null, "todo": "Add findings exactly as stated in the thesis." }
+    ]
+  },
+  "topics": [
+    { "id": "defi", "tags": ["blockchain"], "title": "Blockchain and decentralised finance", "text": "How DeFi protocols work, what they depend on, and where their risks and costs sit.", "questions": ["Which design choices in DeFi carry hidden costs, and who bears them?", "How do consensus mechanisms shape the properties of the applications built on top?"], "related": [{ "label": "DeFi ecological impact thesis", "href": "case-studies/defi-ecological-impact/" }] },
+    { "id": "sustainability", "tags": ["sustainability", "blockchain"], "title": "Environmental sustainability of emerging technologies", "text": "Measuring the environmental footprint of new technology honestly, including the limits of the data.", "questions": ["How reliable are public estimates of energy use for digital networks?", "What would a fair like-for-like comparison look like?"], "related": [{ "label": "DeFi ecological impact thesis", "href": "case-studies/defi-ecological-impact/" }] },
+    { "id": "fintech", "tags": ["fintech"], "title": "Financial technology and digital transformation", "text": "How technology changes the way financial services are built, delivered and regulated.", "questions": ["Which fintech changes improve outcomes for users, and which only move costs around?", "What do institutions need to understand before adopting new financial infrastructure?"], "related": [] },
+    { "id": "assets", "tags": ["blockchain", "fintech"], "title": "Digital asset ecosystems", "text": "The networks, communities and incentives that surround digital currencies and tokens.", "questions": ["How do community structures influence the health of an ecosystem?", "What makes ecosystem documentation useful to newcomers?"], "related": [{ "label": "Blockchain and Web3 education", "href": "case-studies/blockchain-web3-education/" }] },
+    { "id": "business", "tags": ["business"], "title": "Business and market research", "text": "Understanding customers, positioning and demand before committing to a product.", "questions": ["How can early-stage businesses test demand cheaply and honestly?", "What does a credible market case look like to an investor?"], "related": [{ "label": "Savo Foods venture concept", "href": "case-studies/savo-foods/" }] },
+    { "id": "inclusion", "tags": ["fintech", "business"], "title": "Financial inclusion and innovation", "text": "How financial products and tools reach people who are underserved by existing systems.", "questions": ["Which technologies actually widen access, and which assume access already exists?", "How should accessibility shape the design of financial tools?"], "related": [] }
+  ],
+  "filters": [
+    { "id": "all", "label": "All" },
+    { "id": "blockchain", "label": "Blockchain" },
+    { "id": "sustainability", "label": "Sustainability" },
+    { "id": "fintech", "label": "FinTech" },
+    { "id": "business", "label": "Business" }
+  ]
+}

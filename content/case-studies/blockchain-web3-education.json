@@ -1,0 +1,38 @@
+{
+  "slug": "blockchain-web3-education",
+  "title": "Blockchain and Web3 Education",
+  "kicker": "Case study · Blockchain / Documentation / Community",
+  "summary": "Six years of blockchain education and community work, plus documentation mentoring and editorial work.",
+  "facts": [
+    { "label": "Period", "value": "2018–2024" },
+    { "label": "Organisations", "value": "CryptoTVPlus / MA Media, Reach Platform, Abuja Data School" },
+    { "label": "Roles", "value": "Community Manager and Strategist; Blockchain Documentation Mentor; Editor / Freelance Writer" }
+  ],
+  "links": [],
+  "hero": { "mockup": "education" },
+  "sections": [
+    {
+      "id": "context", "heading": "The challenge",
+      "blocks": [
+        { "type": "p", "text": "Blockchain is difficult to approach for people outside the field, and technical documentation is often written by builders for other builders. Across several roles my work has been to close that gap." }
+      ]
+    },
+    {
+      "id": "work", "heading": "What I did",
+      "blocks": [
+        { "type": "heading", "text": "CryptoTVPlus / MA Media, Community Manager and Strategist (2018–2024)" },
+        { "type": "list", "items": ["Blockchain and cryptocurrency education", "Community development and engagement", "Content strategy and communication", "Making emerging technologies understandable to wider audiences", "Supporting blockchain ecosystem awareness"] },
+        { "type": "heading", "text": "Reach Platform, Blockchain Documentation Mentor (2022–2023)" },
+        { "type": "list", "items": ["Blockchain documentation", "Technical communication", "Supporting knowledge development and documentation practices"] },
+        { "type": "heading", "text": "Abuja Data School, Editor / Freelance Writer" },
+        { "type": "list", "items": ["Editing and content development", "Research-based writing", "Communicating technical and analytical subjects"] }
+      ]
+    },
+    {
+      "id": "samples", "heading": "Writing and documentation samples",
+      "blocks": [
+        { "type": "todo", "text": "Add links to published articles, documentation and community material. Each should link to the original publication. Samples can be added in content/articles.json." }
+      ]
+    }
+  ]
+}
