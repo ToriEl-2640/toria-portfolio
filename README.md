@@ -11,6 +11,9 @@ npm run preview   # serve dist/ on http://localhost:8080
 ```
 Requires Node 20+.
 
+## Deploy
+Pushes to `main` build and publish to GitHub Pages via `.github/workflows/pages.yml` (set Settings > Pages > Source to GitHub Actions). Set the repository variables `SITE_URL` and `BASE_PATH` for a custom domain. See [DEPLOYMENT](docs/DEPLOYMENT.md).
+
 ## Structure
 | Path | Purpose |
 |---|---|
