@@ -9,7 +9,7 @@ The output is the `dist/` folder: plain static files. Any static host works.
 
 ## GitHub Pages
 `.github/workflows/pages.yml` builds and deploys on every push to `main`.
-Repository Settings > Pages > Source: **GitHub Actions**. Add repository variables `SITE_URL` and, if needed, `BASE_PATH`.
+Repository Settings > Pages > Source: **GitHub Actions**. With no variables set, the workflow builds for `https://<owner>.github.io/<repo>/`. For a custom domain, add repository variables `SITE_URL` (for example `https://example.com`) and `BASE_PATH` set to `/`.
 
 ## Netlify / Cloudflare Pages / Vercel
 Build command `npm test`, publish directory `dist`, environment variable `SITE_URL`.

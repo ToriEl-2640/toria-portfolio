@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # Set repository variables SITE_URL (e.g. https://example.com) and, for a
-      # project site served from a sub-path, BASE_PATH (e.g. /portfolio/).
+      # Defaults to the GitHub Pages project URL for this repository. To use a custom
+      # domain, set repository variables SITE_URL (https://example.com) and BASE_PATH (/).
       - run: npm test
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
