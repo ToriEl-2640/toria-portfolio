@@ -33,6 +33,14 @@ Posts are Markdown files in `content/posts/`. Copy `content/posts/_template.md`,
 - The newest three posts appear on the homepage, all of them on `/blog/`. Search and type filters appear once there are four or more. An RSS feed is built at `/feed.xml`.
 - A bad date, unknown type or missing field fails the build with a message naming the file.
 
+## Artwork and the catalogue slideshow
+- Artwork is generated, not uploaded. `art.seed` in `content/site.json` decides the pictures and which section gaps get one; `art.bands` is how many. Same seed, same result.
+- The "From the catalogue" slideshow on the home page lists every project and every published post, shuffles them in the visitor's browser (up to 8 shown) and gives each card its own generated picture. Nothing to maintain: add a project or post and it joins the pool.
+- Flagship projects shown in full on the home page are the ones with `"featured": true` in `content/projects.json`.
+
+## Share buttons
+The footer share row (native share sheet where the device supports it, copy link, WhatsApp, LinkedIn, X, email) uses the page's own address, built from `siteUrl`. No third-party scripts load.
+
 ## Fill the placeholders
 - **Email, form, WhatsApp**: `contact.email`, `contact.formEndpoint`, `contact.whatsapp` in `site.json`. Form: create a free endpoint with a form service (for example Formspree or Web3Forms) that accepts JSON POST and put its URL in `formEndpoint`. With only `email`, the form opens the visitor's mail app. With neither, the form is disabled and says so.
 - **LinkedIn / other profiles**: set `url` on the matching `social` entry.

@@ -23,4 +23,4 @@ Requires Node 20+.
 | `public/` | Copied as-is: favicon, images |
 | `scripts/` | `check.mjs` QA gate, `images.mjs` image tooling, `preview.mjs` server |
 
-Docs: [UPDATING](docs/UPDATING.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [QA REPORT](docs/QA-REPORT.md) · [CONTENT TO-DO](docs/CONTENT-TODO.md)
+Docs: [EDITING YOURSELF](docs/EDITING-YOURSELF.md) · [UPDATING](docs/UPDATING.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [QA REPORT](docs/QA-REPORT.md) · [CONTENT TO-DO](docs/CONTENT-TODO.md)

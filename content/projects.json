@@ -2,6 +2,7 @@
   "projects": [
     {
       "slug": "hex-and-hollow",
+      "featured": true,
       "number": "01",
       "name": "Hex & Hollow",
       "category": "Digital Product / Game Development",
@@ -21,6 +22,7 @@
     },
     {
       "slug": "defi-ecological-impact",
+      "featured": true,
       "number": "02",
       "name": "Assessing the Ecological Impact of DeFi",
       "category": "Academic Research / Blockchain / Sustainability",

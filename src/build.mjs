@@ -8,6 +8,7 @@ import * as S from './components/sections.mjs';
 import { caseStudyPage, caseStudyIndex } from './components/casestudy.mjs';
 import * as B from './components/blog.mjs';
 import { esc } from './lib/html.mjs';
+import { generateArt, pickGaps } from './lib/art.mjs';
 import { buildPdf } from './lib/pdf.mjs';
 
 const DIST = path.join(ROOT, 'dist');
@@ -28,7 +29,11 @@ const urls = [];
 // Home
 {
   const ctx = makeCtx(content, '', true);
-  const body = html`${S.hero(ctx)}${S.art()}${S.snapshot(ctx)}${S.about(ctx)}${S.journey(ctx)}${S.expertise(ctx)}${S.portfolio(ctx)}${S.research(ctx)}${B.writing(ctx)}${S.contribute(ctx)}${S.achievements(ctx)}${S.contact(ctx)}`;
+  const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['research', S.research], ['writing', B.writing], ['contribute', S.contribute], ['achievements', S.achievements]];
+  const artCfg = site.art || { seed: 1, bands: 0 };
+  const artSeed = artCfg.seed === 'build' ? Date.now() % 1e9 : Number(artCfg.seed) || 1;
+  const gaps = new Map(pickGaps(order.map(([id]) => id), artCfg.bands, artSeed).map((g) => [g.after, g.seed]));
+  const body = html`${S.hero(ctx)}${S.art()}${S.snapshot(ctx)}${order.map(([id, fn]) => [fn(ctx), gaps.has(id) ? html`<div class="art-band art-band--gap" aria-hidden="true">${generateArt({ seed: gaps.get(id) })}</div>` : ''])}${S.contact(ctx)}`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.descriptor, url: ctx.abs(''),
     description: site.description, sameAs: site.social.filter((s) => s.url).map((s) => s.url),

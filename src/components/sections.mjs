@@ -1,6 +1,7 @@
 import { html, raw } from '../lib/html.mjs';
 import { icon, sectionHead, extLink } from './chrome.mjs';
 import { venn, portrait, mockup, artBand } from './visuals.mjs';
+import { catalogue } from './catalogue.mjs';
 
 export const todo = (ctx, text) => ctx.site.showPlaceholders ? html`<p class="todo"><span class="todo__tag">To be added</span> ${text}</p>` : '';
 
@@ -164,10 +165,12 @@ export function projectCard(ctx, p, i) {
 
 export function portfolio(ctx) {
   const { projects } = ctx.content;
+  const featured = projects.projects.filter((p) => p.featured);
   return html`<section class="section section--tint" id="portfolio" aria-labelledby="portfolio-title">
   <div class="container">
-    ${sectionHead({ num: '04', label: 'Portfolio', title: html`<span id="portfolio-title">Featured projects</span>`, intro: 'Five bodies of work, each described for what it actually is: a released product, a thesis, a venture concept, professional practice, and a running series of experiments.' })}
-    <div class="projects">${projects.projects.map((p, i) => projectCard(ctx, p, i))}</div>
+    ${sectionHead({ num: '04', label: 'Portfolio', title: html`<span id="portfolio-title">Featured projects</span>`, intro: 'Two flagship pieces of work up front: a released product and a postgraduate thesis. Everything else is in the catalogue below and in the full case studies.' })}
+    <div class="projects">${featured.map((p, i) => projectCard(ctx, p, i))}</div>
+    ${catalogue(ctx)}
     <p class="center"><a class="btn btn--outline" href="${ctx.link('case-studies/')}">See all case studies${icon('arrow', 'icon icon--sm')}</a></p>
   </div>
 </section>`;

@@ -122,6 +122,86 @@
     const m = $('#main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
   });
 
+  // ---- Catalogue slideshow --------------------------------------------------
+  $$('[data-carousel]').forEach((root) => {
+    const track = $('[data-slides]', root);
+    const controls = $('[data-carousel-controls]', root);
+    const dotsEl = $('[data-dots]', root);
+    const playBtn = $('[data-carousel-play]', root);
+    const MAX = 8;
+    let timer = null;
+
+    const shuffle = () => {
+      const slides = $$('[data-slide]', track);
+      for (let i = slides.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [slides[i], slides[j]] = [slides[j], slides[i]]; }
+      slides.forEach((s, i) => { s.hidden = i >= MAX; track.appendChild(s); });
+      track.scrollTo({ left: 0 });
+      buildDots();
+    };
+    const visible = () => $$('[data-slide]', track).filter((s) => !s.hidden);
+    const step = () => { const s = visible()[0]; return s ? s.getBoundingClientRect().width + 20 : 300; };
+    const buildDots = () => {
+      dotsEl.textContent = '';
+      visible().forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', `Go to slide ${i + 1}: ${s.getAttribute('aria-label')}`);
+        b.addEventListener('click', () => { stop(); track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); });
+        dotsEl.appendChild(b);
+      });
+      markDot();
+    };
+    const markDot = () => {
+      const slides = visible(); const left = track.scrollLeft + 4;
+      let idx = 0; slides.forEach((s, i) => { if (s.offsetLeft - track.offsetLeft <= left) idx = i; });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) idx = slides.length - 1;
+      $$('button', dotsEl).forEach((b, i) => (i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    };
+    const next = (dir = 1) => {
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: reduced ? 'auto' : 'smooth' });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: reduced ? 'auto' : 'smooth' });
+      else track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } playBtn.setAttribute('aria-pressed', 'false'); playBtn.setAttribute('aria-label', 'Start automatic slideshow'); track.setAttribute('aria-live', 'off'); };
+    const start = () => { if (reduced) return; timer = setInterval(() => next(1), 5500); playBtn.setAttribute('aria-pressed', 'true'); playBtn.setAttribute('aria-label', 'Pause automatic slideshow'); };
+
+    controls.hidden = false; dotsEl.hidden = false;
+    shuffle();
+    $('[data-carousel-prev]', root).addEventListener('click', () => { stop(); next(-1); });
+    $('[data-carousel-next]', root).addEventListener('click', () => { stop(); next(1); });
+    $('[data-carousel-shuffle]', root).addEventListener('click', () => { stop(); shuffle(); });
+    playBtn.addEventListener('click', () => (timer ? stop() : start()));
+    if (reduced) playBtn.hidden = true;
+    track.addEventListener('scroll', () => window.requestAnimationFrame(markDot), { passive: true });
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); stop(); next(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); next(-1); } });
+    root.addEventListener('mouseenter', () => { if (timer) stop(); });
+    root.addEventListener('focusin', () => { if (timer) stop(); });
+  });
+
+  // ---- Share ------------------------------------------------------------------
+  $$('[data-share]').forEach((box) => {
+    const url = box.dataset.url || window.location.href;
+    const title = box.dataset.title || document.title;
+    const status = $('[data-share-status]', box);
+    const nativeBtn = $('[data-share-native]', box);
+    const copyBtn = $('[data-share-copy]', box);
+    if (navigator.share) {
+      nativeBtn.hidden = false;
+      nativeBtn.addEventListener('click', async () => { try { await navigator.share({ title, text: title, url }); } catch (e) { /* user cancelled */ } });
+    }
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+        const t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.className = 'visually-hidden'; document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; } t.remove();
+      }
+      status.textContent = ok ? 'Link copied.' : 'Could not copy. The address is ' + url;
+      const label = copyBtn.lastChild; const old = label.textContent;
+      if (ok) { label.textContent = ' Copied'; setTimeout(() => { label.textContent = old; }, 1800); }
+    });
+  });
+
   // ---- Contact form -------------------------------------------------------
   const form = $('[data-contact-form]');
   if (!form) return;
