@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadPosts } from './posts.mjs';
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
 
@@ -27,6 +28,7 @@ export function loadContent() {
     site, projects, caseStudies,
     experience: read('experience.json'), expertise: read('expertise.json'),
     contributions: read('contributions.json'), achievements: read('achievements.json'),
-    research: read('research.json'), articles: read('articles.json'),
+    research: read('research.json'), blog: read('blog.json'),
+    posts: loadPosts(process.env.POSTS_DIR || path.join(ROOT, 'content/posts')),
   };
 }

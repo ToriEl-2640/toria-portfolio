@@ -85,3 +85,31 @@ export function mockup(kind) {
         <text x="110" y="378" class="m-kicker">ILLUSTRATIVE</text>`);
   }
 }
+
+/** Soft abstract artwork band shown under the hero. Decorative only (aria-hidden by its wrapper). */
+export function artBand() {
+  const plus = (x, y, c) => `<path class="art__stroke art__${c}" d="M${x - 7} ${y}h14M${x} ${y - 7}v14"/>`;
+  return raw(`<svg class="art" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <defs><pattern id="art-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" class="art__fill art__ink"/></pattern></defs>
+  <g class="art__drift art__drift--a">
+    <circle cx="170" cy="210" r="150" class="art__fill art__gold art__soft"/>
+    <circle cx="250" cy="150" r="96" class="art__fill art__clay art__soft"/>
+    <path class="art__fill art__teal art__soft" d="M360 360V250a62 62 0 0 1 124 0v110z"/>
+    <path class="art__fill art__gold art__soft" d="M500 360V292a44 44 0 0 1 88 0v68z"/>
+  </g>
+  <path class="art__fill art__sage art__soft" d="M0 262C190 196 392 336 640 262S1056 176 1440 270V360H0z"/>
+  <path class="art__stroke art__teal" fill="none" d="M0 282C200 224 400 346 650 282S1060 206 1440 292"/>
+  <path class="art__stroke art__clay" fill="none" d="M0 306C220 258 430 360 670 306S1080 238 1440 316" stroke-dasharray="2 9"/>
+  <g class="art__drift art__drift--b">
+    <circle cx="1150" cy="150" r="170" class="art__fill art__teal art__soft"/>
+    <circle cx="1150" cy="150" r="120" fill="none" class="art__stroke art__teal"/>
+    <circle cx="1150" cy="150" r="70" fill="none" class="art__stroke art__gold"/>
+    <circle cx="1020" cy="250" r="64" class="art__fill art__clay art__soft"/>
+    <path class="art__fill art__gold art__soft" d="M1290 360a90 90 0 0 1 90-90v90z"/>
+  </g>
+  <rect x="690" y="46" width="170" height="110" fill="url(#art-dots)" opacity=".5"/>
+  <path class="art__stroke art__clay" fill="none" stroke-linecap="round" d="M610 90q18-26 36 0t36 0 36 0 36 0"/>
+  ${plus(640, 200, 'teal')}${plus(930, 60, 'gold')}${plus(80, 70, 'clay')}${plus(1380, 70, 'teal')}${plus(780, 300, 'gold')}
+  <circle cx="560" cy="60" r="7" class="art__fill art__clay"/><circle cx="960" cy="320" r="5" class="art__fill art__teal"/><circle cx="1300" cy="230" r="6" class="art__fill art__gold"/>
+</svg>`);
+}

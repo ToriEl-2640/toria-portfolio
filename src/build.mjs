@@ -6,6 +6,8 @@ import { html } from './lib/html.mjs';
 import { makeCtx, page } from './lib/shell.mjs';
 import * as S from './components/sections.mjs';
 import { caseStudyPage, caseStudyIndex } from './components/casestudy.mjs';
+import * as B from './components/blog.mjs';
+import { esc } from './lib/html.mjs';
 import { buildPdf } from './lib/pdf.mjs';
 
 const DIST = path.join(ROOT, 'dist');
@@ -26,7 +28,7 @@ const urls = [];
 // Home
 {
   const ctx = makeCtx(content, '', true);
-  const body = html`${S.hero(ctx)}${S.snapshot(ctx)}${S.about(ctx)}${S.journey(ctx)}${S.expertise(ctx)}${S.portfolio(ctx)}${S.research(ctx)}${S.writing(ctx)}${S.contribute(ctx)}${S.achievements(ctx)}${S.contact(ctx)}`;
+  const body = html`${S.hero(ctx)}${S.art()}${S.snapshot(ctx)}${S.about(ctx)}${S.journey(ctx)}${S.expertise(ctx)}${S.portfolio(ctx)}${S.research(ctx)}${B.writing(ctx)}${S.contribute(ctx)}${S.achievements(ctx)}${S.contact(ctx)}`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.descriptor, url: ctx.abs(''),
     description: site.description, sameAs: site.social.filter((s) => s.url).map((s) => s.url),
@@ -53,6 +55,27 @@ const urls = [];
     }));
     urls.push(p);
   }
+}
+// Blog
+{
+  const posts = content.posts;
+  const ctx = makeCtx(content, 'blog/', false);
+  write('blog/index.html', page(ctx, { title: `Blog | ${site.name}`, description: content.blog.indexIntro + ' By ' + site.name + '.', path: 'blog/', body: B.blogIndex(ctx) }));
+  urls.push('blog/');
+  const pages = posts.filter((p) => p.hasPage);
+  posts.forEach((p, i) => {
+    if (!p.hasPage) return;
+    const path_ = `blog/${p.slug}/`;
+    const c = makeCtx(content, path_, false);
+    write(`${path_}index.html`, page(c, {
+      title: `${p.title} | ${site.name}`, description: p.summary.length < 50 ? `${p.summary} Writing by ${site.name}: articles, free reads and research.` : p.summary, path: path_, ogType: 'article', body: B.postPage(c, p, posts[i + 1], posts[i - 1]),
+      jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, url: c.abs(path_), keywords: p.tags.join(', '), author: { '@type': 'Person', name: site.name } },
+    }));
+    urls.push(path_);
+  });
+  const baseP = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
+  const itemUrl = (p) => p.hasPage ? `${site.siteUrl}${baseP}blog/${p.slug}/` : (p.url || `${site.siteUrl}${baseP}${p.pdf}`);
+  write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}: writing</title><link>${site.siteUrl}${baseP}blog/</link><description>${esc(content.blog.indexIntro)}</description>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(itemUrl(p))}</link><guid>${esc(itemUrl(p))}</guid><pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 }
 // 404
 {

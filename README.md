@@ -15,6 +15,7 @@ Requires Node 20+.
 | Path | Purpose |
 |---|---|
 | `content/*.json` | All copy: site, experience, expertise, projects, research, articles, achievements |
+| `content/posts/*.md` | Blog posts in Markdown (articles, free reads, research) |
 | `content/case-studies/*.json` | One file per case study; add a file and a page appears |
 | `src/components/` | Reusable components (sections, project card, article card, case study) |
 | `src/styles/` | Design tokens and CSS, concatenated in filename order |

@@ -80,6 +80,7 @@ export function footer(ctx) {
       <ul class="footer-nav">
         ${site.nav.map((n) => html`<li><a href="${link(n.href)}">${n.label}</a></li>`)}
         <li><a href="${link('case-studies/')}">Case Studies</a></li>
+        <li><a href="${link('blog/')}">Blog</a></li>
       </ul>
     </nav>
     <div>

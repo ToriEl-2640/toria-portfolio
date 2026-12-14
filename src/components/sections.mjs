@@ -1,6 +1,6 @@
 import { html, raw } from '../lib/html.mjs';
 import { icon, sectionHead, extLink } from './chrome.mjs';
-import { venn, portrait, mockup } from './visuals.mjs';
+import { venn, portrait, mockup, artBand } from './visuals.mjs';
 
 export const todo = (ctx, text) => ctx.site.showPlaceholders ? html`<p class="todo"><span class="todo__tag">To be added</span> ${text}</p>` : '';
 
@@ -29,13 +29,17 @@ export function hero(ctx) {
 </section>`;
 }
 
+export function art() {
+  return html`<div class="art-band" aria-hidden="true">${artBand()}</div>`;
+}
+
 export function snapshot(ctx) {
   const { site } = ctx;
   return html`<section class="snapshot" aria-label="Professional snapshot">
   <div class="container">
     <ul class="snapshot__list">
       ${site.snapshot.map((s) => html`<li class="stat">
-        <p class="stat__value display" ${s.value != null ? raw(`data-count="${s.value}"`) : ''}>${s.value != null ? s.value : s.text}${s.suffix ? html`<span class="stat__suffix">${s.suffix.trim()}</span>` : ''}</p>
+        <p class="stat__value display${s.value == null ? ' stat__value--text' : ''}" ${s.value != null ? raw(`data-count="${s.value}"`) : ''}>${s.value != null ? s.value : s.text}${s.suffix ? html`<span class="stat__suffix">${s.suffix.trim()}</span>` : ''}</p>
         <p class="stat__label">${s.label}</p>
         <p class="stat__detail">${s.detail}</p>
       </li>`)}
@@ -199,36 +203,6 @@ export function research(ctx) {
     </div>
     <p class="muted center" data-empty hidden>No topics match this filter.</p>
     ${todo(ctx, 'Research sample links for each topic. The thesis case study is the only sample linked so far; add more under "related" in content/research.json.')}
-  </div>
-</section>`;
-}
-
-export function articleCard(a) {
-  return html`<article class="article" data-category="${a.category}" data-search="${[a.title, a.summary, a.category, a.publication].join(' ').toLowerCase()}">
-  <p class="article__meta"><span>${a.category}</span>${a.date ? html`<time datetime="${a.date}">${new Date(a.date + 'T00:00:00Z').toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>` : ''}${a.readingTime ? html`<span>${a.readingTime}</span>` : ''}</p>
-  <h3><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.title}</a></h3>
-  <p>${a.summary}</p>
-  <p class="article__pub">${a.publication ? html`Published in ${a.publication}` : ''}<a href="${a.url}" target="_blank" rel="noopener noreferrer">Read the article${icon('external', 'icon icon--sm')}</a></p>
-</article>`;
-}
-
-export function writing(ctx) {
-  const w = ctx.content.articles;
-  const list = [...w.articles].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  const filterable = list.length >= 4;
-  return html`<section class="section section--tint" id="writing" aria-labelledby="writing-title">
-  <div class="container">
-    ${sectionHead({ num: '06', label: 'Writing', title: html`<span id="writing-title">${w.heading}</span>`, intro: w.intro })}
-    ${filterable ? html`<div class="article-tools">
-      <label class="visually-hidden" for="article-search">Search articles</label>
-      <input id="article-search" type="search" placeholder="Search articles" data-article-search>
-      <div class="filters" role="group" aria-label="Filter articles by category" data-filter-group="articles">
-        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
-        ${w.categories.filter((c) => list.some((a) => a.category === c)).map((c) => html`<button type="button" class="chip-btn" data-filter="${c}" aria-pressed="false">${c}</button>`)}
-      </div></div>` : ''}
-    ${list.length
-      ? html`<div class="article-grid" data-filter-target="articles">${list.map(articleCard)}</div><p class="muted center" data-empty hidden>No articles match your search.</p>`
-      : html`<div class="empty-state"><p class="empty-state__mark" aria-hidden="true">${icon('pen', 'icon icon--lg')}</p><p>${w.emptyMessage}</p></div>`}
   </div>
 </section>`;
 }

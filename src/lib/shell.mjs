@@ -30,6 +30,7 @@ export function page(ctx, { title, description, path: pagePath, body, jsonLd, og
 <meta name="author" content="${site.name}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${link('favicon.svg')}" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="${site.name}: writing" href="${link('feed.xml')}">
 <link rel="apple-touch-icon" href="${link('assets/img/apple-touch-icon.png')}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${site.name}">

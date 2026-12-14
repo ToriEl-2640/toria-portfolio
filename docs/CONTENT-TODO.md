@@ -7,7 +7,7 @@ Everything below is visible on the site as a labelled "To be added" placeholder.
 3. **Site URL**: real domain for canonical links, social cards and sitemap.
 4. **DeFi thesis case study**: research question, methodology detail, networks examined, literature summary, comparison approach, findings, limitations. Copy these from the thesis.
 5. **Savo Foods**: target customers, market research findings, investor proposal outline, any brand assets.
-6. **Writing samples**: article titles, dates, publication links (CryptoTVPlus pieces, Reach Platform documentation, Abuja Data School work).
+6. **Blog posts**: add real pieces as Markdown files in `content/posts/` (see UPDATING.md). Candidates: CryptoTVPlus pieces, Reach Platform documentation, Abuja Data School work, and the thesis (as a `research` post with its PDF).
 7. **Abuja Data School**: dates of the role.
 8. **Years for the thesis and Savo Foods** (shown only if set).
 9. **Certifications**: none listed.

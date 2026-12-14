@@ -9,16 +9,29 @@ Edit JSON in `content/`, then run `npm test`. Nothing else needs to change.
 | Expertise cards (established vs developing) | `content/expertise.json` |
 | Featured projects and the experiments list | `content/projects.json` |
 | Research topics, featured research facts | `content/research.json` |
-| Articles | `content/articles.json` |
+| Blog heading, intro and empty message | `content/blog.json` |
+| Blog posts | `content/posts/*.md` |
 | Contribution areas / achievements | `content/contributions.json`, `content/achievements.json` |
 | Case study pages | `content/case-studies/<slug>.json` |
 
-## Add an article
-Append to `articles` in `content/articles.json`. Only add work that is publicly available:
-```json
-{ "title": "…", "date": "2026-03-01", "category": "Finance", "summary": "…", "readingTime": "6 min read", "publication": "Publisher name", "url": "https://…" }
-```
-`category` must be one of the listed `categories`. With 4 or more articles, search and category filters appear automatically.
+## Publish to the blog
+Posts are Markdown files in `content/posts/`. Copy `content/posts/_template.md`, rename it (lowercase, hyphens, for example `why-consensus-matters.md`), fill in the top block and write below it. Run `npm test` and push; the site rebuilds on deploy.
+
+| Front matter | Meaning |
+|---|---|
+| `title`, `date` (YYYY-MM-DD), `summary` | Required |
+| `type` | `article`, `free-read`, `research` or `note` (required) |
+| `tags` | Optional list, for example `[blockchain, research]` |
+| `url` | Optional. Link to where it was first published. With no body text the card links straight there |
+| `pdf` | Optional. A file in `public/assets/papers/` (write `assets/papers/name.pdf`) or an https link. Adds a "Read the paper" button |
+| `publication` | Optional publisher name |
+| `draft: true` | Hides the post until you remove it |
+
+- **Free reads:** use `type: free-read` and either write the text in the file or set `url` to the free copy.
+- **Research:** use `type: research`, write the abstract or summary as the body, and set `pdf`.
+- **Images** go in `public/assets/img/posts/` and are written as `![Alt text](assets/img/posts/name.png)`. Remote images are blocked by the security policy, so host them yourself.
+- The newest three posts appear on the homepage, all of them on `/blog/`. Search and type filters appear once there are four or more. An RSS feed is built at `/feed.xml`.
+- A bad date, unknown type or missing field fails the build with a message naming the file.
 
 ## Fill the placeholders
 - **Email, form, WhatsApp**: `contact.email`, `contact.formEndpoint`, `contact.whatsapp` in `site.json`. Form: create a free endpoint with a form service (for example Formspree or Web3Forms) that accepts JSON POST and put its URL in `formEndpoint`. With only `email`, the form opens the visitor's mail app. With neither, the form is disabled and says so.
