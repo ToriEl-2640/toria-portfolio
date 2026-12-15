@@ -23,7 +23,7 @@ The page is public, but it does nothing without your GitHub access token. It is 
 | Write a blog post, free read or research paper | Blog posts, then New post. Use "Insert an image" and "Upload a PDF" |
 | Publish an answer to a reader's question | Blog posts, then New post, and set the type to "Ask me answer" |
 | Drop in a tool, template, business idea or proposal | Free tools and templates, then New item (see below) |
-| Change the colours of the whole site | Site, bio and contact, then Theme (Tangerine, Bloom, Emerald or Sunrise) |
+| Change the colours of the whole site | Site, bio and contact, then Theme (Cobalt, Tangerine, Bloom, Emerald or Sunrise) |
 | Change the Ask me page text and topics | Ask me page |
 | Change my headline, intro, bio, email, LinkedIn, form address | Site, bio and contact |
 | Add or reorder jobs | Experience |

@@ -141,7 +141,7 @@
   const TITLE_KEYS = ['title', 'name', 'org', 'label', 'award', 'heading', 'role', 'period', 'text'];
   const blank = (v) => Array.isArray(v) ? [] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)])) : typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : '';
 
-  const SELECTS = { theme: [['tangerine', 'Tangerine (orange with plum)'], ['bloom', 'Bloom (plum, rose and gold)'], ['emerald', 'Emerald (deep green and copper)'], ['sunrise', 'Sunrise (teal, coral and gold)']] };
+  const SELECTS = { theme: [['cobalt', 'Cobalt (blue and yellow, touch of red)'], ['tangerine', 'Tangerine (orange with plum)'], ['bloom', 'Bloom (plum, rose and gold)'], ['emerald', 'Emerald (deep green and copper)'], ['sunrise', 'Sunrise (teal, coral and gold)']] };
   function leaf(parent, key, label) {
     const v = parent[key]; const id = uid(); const ro = typeof key === 'string' && READONLY.has(key);
     if (typeof key === 'string' && SELECTS[key] && typeof v === 'string') { const sel = h('select', { id, onchange: (e) => { parent[key] = e.target.value; markDirty(); } }, SELECTS[key].map(([val, l]) => h('option', { value: val }, l))); sel.value = v; return h('div', { class: 'field' }, h('label', { for: id }, label), sel, h('span', { class: 'hint' }, 'Pick a colour theme for the whole site, then Save and publish.')); }

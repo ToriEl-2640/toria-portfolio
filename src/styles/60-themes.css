@@ -28,3 +28,13 @@ html[data-theme="tangerine"] {
   --gold: #f2b134; --bronze: #85500b; --gold-soft: #fde7b5; --gold-tint: #fff1d3;
   --coral: #8e2f6d; --clay: #e9703e; --coral-soft: #f7dcee; --sage: #b7a1d8; --blue: #8a6fc4;
 }
+/* Cobalt: blue and yellow on white, with a touch of red */
+html[data-theme="cobalt"] {
+  --ivory: #fcfdff; --paper: #ffffff; --tint: #eef3fb;
+  --mint: #e9f1fd; --peach: #fff5d1; --sky: #dfeafa; --blush: #fdeaea;
+  --ink: #0d2147; --ink-2: #1d3f7a; --ink-end: #16336e; --text: #1b2536; --muted: #50607a;
+  --line: #dde6f3; --line-dark: rgba(252, 253, 255, .2);
+  --teal: #1650b8; --teal-2: #2f7bf0; --teal-soft: #dbe8fc;
+  --gold: #f7c21b; --bronze: #7a5700; --gold-soft: #fff0b3; --gold-tint: #fff6d6;
+  --coral: #c0262d; --clay: #e5484d; --coral-soft: #fde0e0; --sage: #8fc1ff; --blue: #2f6fdd;
+}
