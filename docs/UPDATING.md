@@ -1,5 +1,7 @@
 # Updating content
 
+**Where things live:** the home page shows About, Journey, Expertise, Portfolio, Collaboration, Achievements and Contact. Research (`/research/`), Writing (`/blog/`) and the Free Corner (`/library/`) each have their own page, reached from the menu. The Ask me page is `/ask/`.
+
 Edit JSON in `content/`, then run `npm test`. Nothing else needs to change.
 
 | To change | Edit |

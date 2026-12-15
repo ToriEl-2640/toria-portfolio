@@ -11,7 +11,7 @@ body { background: var(--ivory); }
 .btn--outline { border-color: var(--teal); color: var(--teal); } .btn--outline:hover { background: var(--teal); color: #fff; }
 .btn--gold { background: var(--gold); color: var(--ink); } .btn--gold:hover { background: #f0bc52; }
 .brand__mark { background: linear-gradient(135deg, var(--teal), var(--ink)); box-shadow: inset 0 0 0 1px var(--gold); }
-.nav__link[aria-current="true"] { color: var(--coral); } .nav__link::after { background: var(--coral); }
+.nav__link[aria-current] { color: var(--coral); } .nav__link::after { background: var(--coral); }
 
 /* A friendly squiggle under every section heading */
 .section-head h2::after, .about__lead h2::after { content: ""; display: block; width: 4.5rem; height: .65rem; margin-top: .75rem; background: var(--clay); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain; }
@@ -104,3 +104,7 @@ body { background: var(--ivory); }
 .exp { background: #fff; border-radius: var(--radius); }
 .prose blockquote { border-left-color: var(--clay); }
 .todo { background: color-mix(in srgb, var(--gold) 16%, transparent); border-color: var(--bronze); }
+
+/* Very small phones: let long stat figures wrap instead of widening the page */
+.stat { min-width: 0; }
+@media (max-width: 40em) { .stat__value--text { white-space: normal; overflow-wrap: anywhere; font-size: clamp(1.5rem, 8vw, 2rem); } }

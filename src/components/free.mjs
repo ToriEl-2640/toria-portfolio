@@ -38,21 +38,6 @@ export function askBanner(ctx) {
 </aside>`;
 }
 
-/** Homepage section. */
-export function freeCorner(ctx) {
-  const { library, libraryItems } = ctx.content;
-  const shown = libraryItems.slice(0, library.homeCount);
-  return html`<section class="section section--blush-soft" id="free" aria-labelledby="free-title">
-  <div class="container">
-    ${sectionHead({ num: '07', label: 'Free Corner', title: html`<span id="free-title">${library.heading}</span>`, intro: library.intro })}
-    ${shown.length ? html`<div class="article-grid">${shown.map((it) => libCard(ctx, it))}</div>
-      <p class="center"><a class="btn btn--outline" href="${ctx.link('library/')}">${libraryItems.length > shown.length ? `Browse all ${libraryItems.length}` : 'Open the Free Corner'}${icon('arrow', 'icon icon--sm')}</a></p>`
-      : html`<div class="empty-state"><p>${library.emptyMessage}</p></div>`}
-    ${askBanner(ctx)}
-  </div>
-</section>`;
-}
-
 export function libraryIndex(ctx) {
   const { library, libraryItems, ask } = ctx.content;
   const kinds = Object.keys(LIB_KINDS).filter((k) => libraryItems.some((i) => i.kind === k));

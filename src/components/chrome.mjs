@@ -49,7 +49,7 @@ export function header(ctx) {
     ${brand(ctx)}
     <nav class="nav" id="site-nav" aria-label="Primary" data-nav>
       <ul class="nav__list">
-        ${site.nav.map((n) => html`<li><a class="nav__link" href="${link(n.href)}" data-navlink="${n.href.slice(1)}">${n.label}</a></li>`)}
+        ${site.nav.map((n) => { const page = !n.href.startsWith('#') && (ctx.pagePath || '').startsWith(n.href.replace(/\/$/, '')); return html`<li><a class="nav__link" href="${link(n.href)}"${n.href.startsWith('#') ? raw(` data-navlink="${n.href.slice(1)}"`) : ''}${page ? raw(' aria-current="page"') : ''}>${n.label}</a></li>`; })}
       </ul>
       <a class="btn btn--primary nav__cta" href="${link('#contact')}">Let's Connect</a>
     </nav>
@@ -105,8 +105,6 @@ export function footer(ctx) {
       <ul class="footer-nav">
         ${site.nav.map((n) => html`<li><a href="${link(n.href)}">${n.label}</a></li>`)}
         <li><a href="${link('case-studies/')}">Case Studies</a></li>
-        <li><a href="${link('blog/')}">Blog</a></li>
-        <li><a href="${link('library/')}">Free Corner</a></li>
         <li><a href="${link('ask/')}">Ask me</a></li>
       </ul>
     </nav>

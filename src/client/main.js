@@ -26,7 +26,7 @@
   // ---- Active nav link while scrolling (home page) -----------------------
   const links = new Map($$('[data-navlink]').map((a) => [a.dataset.navlink, a]));
   if (document.body.classList.contains('is-home') && 'IntersectionObserver' in window) {
-    const ids = ['home', 'about', 'journey', 'expertise', 'portfolio', 'research', 'writing', 'free', 'contact'];
+    const ids = ['home', 'about', 'journey', 'expertise', 'portfolio', 'contact'];
     const secs = ids.map((id) => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {

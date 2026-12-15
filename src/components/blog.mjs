@@ -26,21 +26,6 @@ export function postCard(ctx, p) {
 </article>`;
 }
 
-/** Homepage "Writing" section: latest posts, or an honest empty state. */
-export function writing(ctx) {
-  const { blog, posts } = ctx.content;
-  const latest = posts.slice(0, blog.homeCount);
-  return html`<section class="section section--sky" id="writing" aria-labelledby="writing-title">
-  <div class="container">
-    ${sectionHead({ num: '06', label: 'Writing', title: html`<span id="writing-title">${blog.heading}</span>`, intro: blog.intro })}
-    ${latest.length
-      ? html`<div class="article-grid">${latest.map((p) => postCard(ctx, p))}</div>
-        <p class="center"><a class="btn btn--outline" href="${ctx.link('blog/')}">${posts.length > latest.length ? `All ${posts.length} pieces` : 'Open the blog'}${icon('arrow', 'icon icon--sm')}</a></p>`
-      : html`<div class="empty-state"><p class="empty-state__mark" aria-hidden="true">${icon('pen', 'icon icon--lg')}</p><p>${blog.emptyMessage}</p></div>`}
-  </div>
-</section>`;
-}
-
 export function blogIndex(ctx) {
   const { blog, posts } = ctx.content;
   const types = Object.keys(POST_TYPES).filter((t) => posts.some((p) => p.type === t));

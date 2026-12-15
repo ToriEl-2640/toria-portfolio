@@ -35,7 +35,7 @@ const urls = [];
 // Home
 {
   const ctx = makeCtx(content, '', true);
-  const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['research', S.research], ['writing', B.writing], ['free', F.freeCorner], ['contribute', S.contribute], ['achievements', S.achievements]];
+  const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['contribute', S.contribute], ['achievements', S.achievements]];
   const artCfg = site.art || { seed: 1, bands: 0 };
   const artSeed = artCfg.seed === 'build' ? Date.now() % 1e9 : Number(artCfg.seed) || 1;
   const gaps = new Map(pickGaps(order.map(([id]) => id), artCfg.bands, artSeed).map((g) => [g.after, g.seed]));
@@ -87,6 +87,12 @@ const urls = [];
   const baseP = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
   const itemUrl = (p) => p.hasPage ? `${site.siteUrl}${baseP}blog/${p.slug}/` : (p.url || `${site.siteUrl}${baseP}${p.pdf}`);
   write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}: writing</title><link>${site.siteUrl}${baseP}blog/</link><description>${esc(content.blog.indexIntro)}</description>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(itemUrl(p))}</link><guid>${esc(itemUrl(p))}</guid><pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('\n')}\n</channel></rss>\n`);
+}
+// Research
+{
+  const ctx = makeCtx(content, 'research/', false);
+  write('research/index.html', page(ctx, { title: `Research | ${site.name}`, description: content.research.intro + ' By ' + site.name + '.', path: 'research/', body: S.researchPage(ctx) }));
+  urls.push('research/');
 }
 // Free Corner and Ask me
 {

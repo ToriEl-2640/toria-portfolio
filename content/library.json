@@ -6,9 +6,14 @@
   "emptyMessage": "Nothing here yet. Tools, templates and ideas will appear as they are added.",
   "ideaDisclaimer": "Ideas, proposals and drafts are shared for discussion only. They are not financial, legal or investment advice, and nothing here is guaranteed to work. Do your own research before you act.",
   "wipNote": "This is a work in progress, shared early. Things may change or be unfinished.",
-  "homeCount": 3,
   "audiences": [
-    { "id": "nigeria", "label": "For Nigerians" },
-    { "id": "web3", "label": "For Web3 builders" }
+    {
+      "id": "nigeria",
+      "label": "For Nigerians"
+    },
+    {
+      "id": "web3",
+      "label": "For Web3 builders"
+    }
   ]
 }

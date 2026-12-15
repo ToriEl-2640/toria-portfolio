@@ -1,31 +1,26 @@
 import { html, raw } from '../lib/html.mjs';
 import { icon } from './chrome.mjs';
 import { generateArt, hash } from '../lib/art.mjs';
-import { POST_TYPES } from '../lib/posts.mjs';
 
 const isExt = (u) => /^https?:/.test(u);
 
-/** Everything worth browsing: all projects and all published writing. Order is shuffled in the browser. */
+/** Projects only (writing and the Free Corner have their own pages). Order is shuffled in the browser. */
 export function catalogueItems(ctx) {
-  const { projects, posts } = ctx.content;
+  const { projects } = ctx.content;
   const items = projects.projects.map((p) => ({
     kind: 'Project', meta: p.year || '', title: p.name, text: p.description, seed: hash(p.slug),
     href: ctx.link(`case-studies/${p.slug}/`), ext: false, cta: 'Read the case study',
   }));
-  for (const p of posts.slice(0, 12)) {
-    const href = p.hasPage ? ctx.link(`blog/${p.slug}/`) : (p.url || (isExt(p.pdf) ? p.pdf : ctx.link(p.pdf)));
-    items.push({ kind: POST_TYPES[p.type], meta: p.date.slice(0, 4), title: p.title, text: p.summary, seed: hash(p.slug), href, ext: !p.hasPage, cta: p.hasPage ? 'Read it' : 'Read the original' });
-  }
   return items;
 }
 
 export function catalogue(ctx) {
   const items = catalogueItems(ctx);
-  return html`<div class="catalogue" role="region" aria-roledescription="carousel" aria-label="Catalogue of projects and writing" data-carousel>
+  return html`<div class="catalogue" role="region" aria-roledescription="carousel" aria-label="Catalogue of projects" data-carousel>
   <div class="catalogue__head">
     <div>
       <h3 class="display catalogue__title">From the catalogue</h3>
-      <p class="muted">A rotating selection of projects and writing. Reload for a different mix.</p>
+      <p class="muted">A rotating selection of my projects. Reload for a different mix.</p>
     </div>
     <div class="catalogue__controls" data-carousel-controls hidden>
       <button type="button" class="icon-btn" data-carousel-shuffle aria-label="Shuffle the selection">${icon('shuffle')}</button>

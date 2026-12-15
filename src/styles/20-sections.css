@@ -133,7 +133,7 @@
 /* Research */
 .featured-research { background: var(--ink); color: #dfe5ea; padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: var(--radius); margin-bottom: 3rem; position: relative; overflow: hidden; }
 .featured-research::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 18rem; height: 18rem; border-radius: 50%; border: 1px solid rgba(176, 146, 85, .5); box-shadow: 0 0 0 3rem rgba(176, 146, 85, .06); pointer-events: none; }
-.featured-research h3 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); color: var(--ivory); margin-bottom: 1rem; max-width: 36rem; position: relative; z-index: 1; }
+.featured-research h2, .featured-research h3 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); color: var(--ivory); margin-bottom: 1rem; max-width: 36rem; position: relative; z-index: 1; }
 .featured-research__summary { max-width: 40rem; color: #b9c4cc; position: relative; z-index: 1; }
 .fr-facts { display: grid; gap: 0; margin: 2rem 0; border-top: 1px solid var(--line-dark); position: relative; z-index: 1; }
 .fr-fact { padding: .9rem 0; border-bottom: 1px solid var(--line-dark); margin: 0; }
