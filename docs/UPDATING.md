@@ -33,6 +33,15 @@ Posts are Markdown files in `content/posts/`. Copy `content/posts/_template.md`,
 - The newest three posts appear on the homepage, all of them on `/blog/`. Search and type filters appear once there are four or more. An RSS feed is built at `/feed.xml`.
 - A bad date, unknown type or missing field fails the build with a message naming the file.
 
+## Free Corner (tools, templates, ideas)
+Files in `content/library/` (Markdown with a short header, like blog posts; copy `_template.md`). Fields: `title`, `date`, `kind` (tool, game, template, business-idea, proposal, idea, resource), `status` (idea, in-progress, ready), `summary`, optional `tags`, `url`, `repo`, `download` (a file in `public/assets/downloads/` or an https link) and `draft: true`. Tags `nigeria` and `web3` create the audience filters. The three newest appear on the home page and everything is on `/library/`. Text for the section is in `content/library.json`.
+
+## Ask me
+`/ask/` has a question form (same delivery settings as the contact form: `contact.formEndpoint` or `contact.email` in `content/site.json`) and lists published answers. Publish an answer as a blog post with `type: ask-me`. The page text and topic list are in `content/ask.json`.
+
+## Colour themes
+`"theme"` in `content/site.json` is `bloom`, `emerald` or `sunrise`. Palettes live in `src/styles/60-themes.css` and `00-base.css`. `npm test` fails if any palette has text that is hard to read (WCAG AA). The favicon and share image follow the theme.
+
 ## Artwork and the catalogue slideshow
 - Artwork is generated, not uploaded. `art.seed` in `content/site.json` decides the pictures and which section gaps get one; `art.bands` is how many. Same seed, same result.
 - The "From the catalogue" slideshow on the home page lists every project and every published post, shuffles them in the visitor's browser (up to 8 shown) and gives each card its own generated picture. Nothing to maintain: add a project or post and it joins the pool.

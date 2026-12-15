@@ -1,0 +1,30 @@
+/* Free Corner and Ask me */
+.section--blush-soft { background: color-mix(in srgb, var(--blush) 55%, var(--ivory)); }
+.lib-kind, .lib-status { display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lib-kind { background: var(--teal-soft); color: var(--teal); }
+.lib-kind--business-idea, .lib-kind--proposal, .lib-kind--idea { background: var(--coral-soft); color: var(--coral); }
+.lib-kind--game { background: var(--gold-soft); color: var(--bronze); }
+.lib-kind--template, .lib-kind--resource { background: var(--sky); color: var(--ink-2); }
+.lib-status { border: 1px solid currentColor; background: transparent; }
+.lib-status--ready { color: var(--teal); } .lib-status--in-progress { color: var(--bronze); } .lib-status--idea { color: var(--coral); }
+.libcard__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: auto 0 0; padding-top: .75rem; }
+.libcard .chips { margin-bottom: .5rem; }
+.libcard h3 { margin-top: .5rem; }
+.lib-tools { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
+.lib-tools input { font: inherit; padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; max-width: 26rem; width: 100%; }
+.lib-tools .filters { margin: 0; }
+.libcard[hidden] { display: none; }
+
+.ask-banner { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 2.5rem; padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem); border-radius: 16px; background: linear-gradient(135deg, var(--ink) 0%, var(--ink-end) 100%); color: #e9edf1; }
+.ask-banner p { margin: 0; max-width: 36rem; }
+.ask-banner__title { font-size: 1.7rem; color: var(--ivory); margin-bottom: .25rem !important; }
+.ask-banner .btn--primary { background: var(--gold); color: var(--ink); } .ask-banner .btn--primary:hover { background: var(--ivory); color: var(--ink); }
+.ask-layout { display: grid; gap: 2.5rem; padding-block: 1rem 3rem; }
+@media (min-width: 62em) { .ask-layout { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+.ask-h { font-size: 1.7rem; margin-bottom: 1rem; }
+.ask-steps { padding-left: 1.2rem; } .ask-steps li { margin-bottom: .75rem; }
+.ask-form .field--check { align-items: flex-start; } .ask-form .field--check label { font-weight: 400; }
+.article__type--ask-me { background: var(--blush); color: var(--coral); }
+
+/* Checkboxes keep their natural size (a general input rule would otherwise stretch them) */
+.field input[type="checkbox"] { width: 1.15rem; height: 1.15rem; padding: 0; margin: .2rem 0 0; flex: none; accent-color: var(--teal); }

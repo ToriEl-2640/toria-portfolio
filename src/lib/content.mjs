@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadPosts } from './posts.mjs';
+import { loadLibrary } from './library.mjs';
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
 
@@ -30,5 +31,7 @@ export function loadContent() {
     contributions: read('contributions.json'), achievements: read('achievements.json'),
     research: read('research.json'), blog: read('blog.json'),
     posts: loadPosts(process.env.POSTS_DIR || path.join(ROOT, 'content/posts')),
+    library: read('library.json'), ask: read('ask.json'),
+    libraryItems: loadLibrary(process.env.LIBRARY_DIR || path.join(ROOT, 'content/library')),
   };
 }

@@ -1,5 +1,6 @@
 {
   "name": "Victoria Eloho",
+  "theme": "bloom",
   "monogram": "VE",
   "descriptor": "Finance, blockchain and research professional",
   "heroDescriptor": "Banking & Finance graduate · MSc Blockchain Technology and Digital Currencies · Researcher, writer and digital product builder",
@@ -102,6 +103,10 @@
     {
       "label": "Writing",
       "href": "#writing"
+    },
+    {
+      "label": "Free Corner",
+      "href": "#free"
     },
     {
       "label": "Contact",

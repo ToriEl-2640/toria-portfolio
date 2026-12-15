@@ -214,7 +214,7 @@ export function contribute(ctx) {
   const c = ctx.content.contributions;
   return html`<section class="section" id="contribute" aria-labelledby="contribute-title">
   <div class="container">
-    ${sectionHead({ num: '07', label: 'Collaboration', title: html`<span id="contribute-title">${c.heading}</span>`, intro: c.intro })}
+    ${sectionHead({ num: '08', label: 'Collaboration', title: html`<span id="contribute-title">${c.heading}</span>`, intro: c.intro })}
     <ol class="contrib">
       ${c.items.map((x, i) => html`<li class="contrib__row"><span class="contrib__num">${String(i + 1).padStart(2, '0')}</span><h3>${x.title}</h3><p>${x.text}</p></li>`)}
     </ol>
@@ -226,7 +226,7 @@ export function achievements(ctx) {
   const a = ctx.content.achievements;
   return html`<section class="section section--blush" id="achievements" aria-labelledby="ach-title">
   <div class="container">
-    ${sectionHead({ num: '08', label: 'Achievements', title: html`<span id="ach-title">Selected achievements</span>`, intro: 'Verifiable items only. Edit content/achievements.json to add more.' })}
+    ${sectionHead({ num: '09', label: 'Achievements', title: html`<span id="ach-title">Selected achievements</span>`, intro: 'Verifiable items only. Edit content/achievements.json to add more.' })}
     <div class="ach-grid">
       ${a.groups.map((g) => html`<section class="ach"><h3>${g.title}</h3>${g.items.length ? html`<ul>${g.items.map((i) => html`<li>${i}</li>`)}</ul>` : todo(ctx, 'No certifications listed yet.')}</section>`)}
     </div>
@@ -246,7 +246,7 @@ export function contact(ctx) {
   return html`<section class="section section--dark contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact__grid">
     <div>
-      <p class="eyebrow eyebrow--light"><span class="eyebrow__num">09</span><span class="eyebrow__rule" aria-hidden="true"></span>Contact</p>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__num">10</span><span class="eyebrow__rule" aria-hidden="true"></span>Contact</p>
       <h2 id="contact-title" class="display">Have an interesting opportunity or idea?</h2>
       <p class="lede">I'm always interested in meaningful work involving research, finance, emerging technology, and practical innovation. Let's start a conversation.</p>
       <ul class="channels">

@@ -19,14 +19,16 @@ export function page(ctx, { title, description, path: pagePath, body, jsonLd, og
   const endpoint = site.contact.formEndpoint ? new URL(site.contact.formEndpoint).origin : '';
   const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${endpoint}; form-action 'self' ${endpoint}; base-uri 'self'; object-src 'none'`.replace(/\s+;/g, ';');
   const canonical = abs(pagePath);
-  return '<!doctype html>\n' + html`<html lang="${site.language}">
+  const theme = site.theme || 'sunrise';
+  const themeColor = { sunrise: '#12263a', bloom: '#2a1b3d', emerald: '#0f2b25' }[theme] || '#12263a';
+  return '<!doctype html>\n' + html`<html lang="${site.language}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
-<meta name="theme-color" content="#0e1a26">
+<meta name="theme-color" content="${themeColor}">
 <meta name="author" content="${site.name}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${link('favicon.svg')}" type="image/svg+xml">

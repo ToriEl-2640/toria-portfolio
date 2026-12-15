@@ -12,3 +12,6 @@ Everything below is visible on the site as a labelled "To be added" placeholder.
 8. **Years for the thesis and Savo Foods** (shown only if set).
 9. **Certifications**: none listed.
 10. **Confirm my wording** (see QA report, "Judgement calls").
+
+11. **Free Corner**: the four seeded items are your existing public projects. Add templates, business ideas and proposals as you create them (tag `nigeria` or `web3` for the audience filters).
+12. **Ask me**: connect the form (see item 1), then publish answers as posts of type "Ask me answer" after each monthly batch.

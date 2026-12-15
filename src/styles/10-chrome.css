@@ -9,7 +9,7 @@
 .brand__role { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 1.5rem; }
 .nav__list { display: flex; gap: 1.35rem; list-style: none; margin: 0; padding: 0; }
-.nav__link { position: relative; padding: .3rem 0; font-size: .9rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.nav__link { white-space: nowrap; position: relative; padding: .3rem 0; font-size: .9rem; font-weight: 500; color: var(--text); text-decoration: none; }
 .nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .nav__link:hover::after, .nav__link[aria-current="true"]::after { transform: scaleX(1); }
 .nav__link[aria-current="true"] { color: var(--teal); }
@@ -48,3 +48,10 @@
 .site-footer__base { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-top: 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line-dark); font-size: .85rem; }
 .site-footer__base p { margin: 0; }
 .to-top { display: inline-flex; align-items: center; gap: .4rem; }
+
+@media (min-width: 61.01em) and (max-width: 75em) { .nav { gap: 1rem; } .nav__list { gap: .9rem; } .nav__link { font-size: .85rem; } .brand__role { display: none; } .nav__cta { padding-inline: 1rem; } }
+
+/* Keep the header tidy: one line for the button, and the tagline lives in the hero */
+.nav__cta { white-space: nowrap; }
+.brand__role { display: none; }
+.brand { flex: none; }

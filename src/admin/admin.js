@@ -22,7 +22,7 @@
       else if (k === 'checked') e.checked = true;
       else e.setAttribute(k, v === true ? '' : v);
     }
-    for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+    for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
     return e;
   };
   let uidN = 0; const uid = () => `f${++uidN}`;
@@ -109,13 +109,16 @@
     ['content/contributions.json', 'What I can contribute', 'The collaboration areas.'],
     ['content/achievements.json', 'Achievements', 'Academic, professional, projects, certifications and competitions.'],
     ['content/blog.json', 'Blog settings', 'The heading and intro of the writing section.'],
+    ['content/library.json', 'Free Corner settings', 'The heading, intro and notes shown on the Free Corner.'],
+    ['content/ask.json', 'Ask me page', 'The text on the Ask me page, including the topics people can choose.'],
   ];
   let main;
   function shell() {
     root.textContent = '';
     const nav = h('nav', { class: 'side', 'aria-label': 'Editor sections' },
       h('p', { class: 'side__brand' }, 'Site editor'),
-      navBtn('Blog posts', () => showPosts()),
+      navBtn('Blog posts', () => showEntries('posts')),
+      navBtn('Free tools and templates', () => showEntries('library')),
       h('p', { class: 'side__group' }, 'Pages'),
       FILES.map(([p, label, help]) => navBtn(label, () => showJson(p, label, help))),
       navBtn('Case studies', () => showCaseStudies()),
@@ -130,7 +133,7 @@
   function navBtn(label, fn) {
     return h('button', { class: 'side__btn', type: 'button', onclick: () => { if (dirty && !confirm('You have unsaved changes. Leave without saving?')) return; dirty = false; document.querySelectorAll('.side__btn').forEach((b) => b.removeAttribute('aria-current')); fn(); } }, label);
   }
-  const open = (...nodes) => { main.textContent = ''; banner.hidden = true; main.append(banner, ...nodes.flat().filter((n) => n && n.nodeType)); window.scrollTo(0, 0); };
+  const open = (...nodes) => { main.textContent = ''; banner.hidden = true; main.append(banner, ...nodes.flat(Infinity).filter((n) => n && n.nodeType)); window.scrollTo(0, 0); };
   const loading = () => open(h('p', { class: 'muted' }, 'Loading…'));
 
   // ---- generic JSON editor -------------------------------------------------------
@@ -138,8 +141,10 @@
   const TITLE_KEYS = ['title', 'name', 'org', 'label', 'award', 'heading', 'role', 'period', 'text'];
   const blank = (v) => Array.isArray(v) ? [] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)])) : typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : '';
 
+  const SELECTS = { theme: [['bloom', 'Bloom (plum, rose and gold)'], ['emerald', 'Emerald (deep green and copper)'], ['sunrise', 'Sunrise (teal, coral and gold)']] };
   function leaf(parent, key, label) {
     const v = parent[key]; const id = uid(); const ro = typeof key === 'string' && READONLY.has(key);
+    if (typeof key === 'string' && SELECTS[key] && typeof v === 'string') { const sel = h('select', { id, onchange: (e) => { parent[key] = e.target.value; markDirty(); } }, SELECTS[key].map(([val, l]) => h('option', { value: val }, l))); sel.value = v; return h('div', { class: 'field' }, h('label', { for: id }, label), sel, h('span', { class: 'hint' }, 'Pick a colour theme for the whole site, then Save and publish.')); }
     if (typeof v === 'boolean') return h('div', { class: 'field field--check' }, h('input', { id, type: 'checkbox', checked: v, onchange: (e) => { parent[key] = e.target.checked; markDirty(); } }), h('label', { for: id }, label));
     const long = typeof v === 'string' && (v.length > 80 || v.includes('\n'));
     const base = { id, ...(ro ? { readonly: true, class: 'ro' } : {}) };
@@ -199,8 +204,32 @@
     } catch (e) { open(h('p', { class: 'banner banner--err' }, friendly(e))); }
   }
 
-  // ---- blog posts -----------------------------------------------------------------
-  const TYPES = [['article', 'Article'], ['free-read', 'Free read'], ['research', 'Research'], ['note', 'Note']];
+  // ---- entries: blog posts and Free Corner items ------------------------------------
+  const FIELD_DEFS = {
+    tags: { label: 'Tags', hint: 'Separate with commas. Use "nigeria" or "web3" to appear under those audience filters.' },
+    publication: { label: 'Publisher' },
+    url: { label: 'Link', type: 'url', ph: 'https://' },
+    repo: { label: 'GitHub link', type: 'url', ph: 'https://github.com/' },
+    pdf: { label: 'PDF', hint: 'Upload a paper, or paste an https link.', upload: 'assets/papers', uploadLabel: 'Upload a PDF', accept: 'application/pdf' },
+    download: { label: 'Download file', hint: 'Upload a file people can download (PDF, Word, Excel, zip), or paste an https link.', upload: 'assets/downloads', uploadLabel: 'Upload a file', accept: '' },
+  };
+  const COLLS = {
+    posts: {
+      dir: 'content/posts', listTitle: 'Blog posts', single: 'post', newLabel: '+ New post', typeKey: 'type', typeLabel: 'Type',
+      types: [['article', 'Article'], ['free-read', 'Free read'], ['research', 'Research'], ['note', 'Note'], ['ask-me', 'Ask me answer']], typeHint: 'Use "Ask me answer" for answers to reader questions.',
+      bodyLabel: 'The post', bodyHint: 'Plain text. Use ## for a heading, **bold**, *italic*, - for bullet points, [text](https://link) for links.',
+      extras: ['tags', 'publication', 'url', 'pdf'], urlLabel: 'Link to the original', urlHint: 'If it was first published elsewhere.',
+      order: ['title', 'date', 'type', 'summary', 'tags', 'publication', 'url', 'pdf', 'draft'], emptyText: 'No posts yet. Click "New post" to write the first one.',
+    },
+    library: {
+      dir: 'content/library', listTitle: 'Free tools and templates', single: 'item', newLabel: '+ New item', typeKey: 'kind', typeLabel: 'What is it?',
+      types: [['tool', 'Tool'], ['game', 'Game'], ['template', 'Template'], ['business-idea', 'Business idea'], ['proposal', 'Proposal'], ['idea', 'Idea'], ['resource', 'Resource']],
+      statusKey: 'status', statuses: [['idea', 'Just an idea'], ['in-progress', 'In progress'], ['ready', 'Ready to use']],
+      bodyLabel: 'Details (optional)', bodyHint: 'Plain text. For a business idea or proposal: who it is for, the problem, how it could earn, what it needs to start, and what you are unsure about. Half-finished is fine.',
+      extras: ['tags', 'url', 'repo', 'download'], urlLabel: 'Link to use it', urlHint: 'Where people can open the tool or read the original.',
+      order: ['title', 'date', 'kind', 'status', 'summary', 'tags', 'url', 'repo', 'download', 'draft'], emptyText: 'Nothing here yet. Click "New item" to add your first tool, template or idea.',
+    },
+  };
   function parsePost(raw) {
     const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw.replace(/\r\n?/g, '\n'));
     const meta = {}; if (!m) return { meta, body: raw };
@@ -215,28 +244,31 @@
     return { meta, body: m[2].trim() };
   }
   const q = (v) => { const s = String(v); return /^["'[]/.test(s) || /\s#/.test(s) || /^\s|\s$/.test(s) ? `"${s}"` : s; };
-  function serializePost(p) {
-    const L = ['---']; const add = (k, v) => { if (v === '' || v == null || v === false) return; if (Array.isArray(v)) { if (v.length) L.push(`${k}: [${v.join(', ')}]`); } else L.push(`${k}: ${v === true ? 'true' : q(v)}`); };
-    add('title', p.title); add('date', p.date); add('type', p.type); add('summary', p.summary); add('tags', p.tags); add('publication', p.publication); add('url', p.url); add('pdf', p.pdf); add('draft', p.draft);
+  function serializeEntry(coll, p) {
+    const L = ['---'];
+    for (const k of coll.order) { const v = p[k]; if (v === '' || v == null || v === false) continue; if (Array.isArray(v)) { if (v.length) L.push(`${k}: [${v.join(', ')}]`); } else L.push(`${k}: ${v === true ? 'true' : q(v)}`); }
     L.push('---', ''); return L.join('\n') + (p.body || '').trim() + '\n';
   }
 
-  async function showPosts() {
-    loading();
+  async function showEntries(collId) {
+    const coll = COLLS[collId]; loading();
     try {
-      const files = (await listDir('content/posts')).filter((f) => f.name.endsWith('.md') && !f.name.startsWith('_'));
+      const files = (await listDir(coll.dir)).filter((f) => f.name.endsWith('.md') && !f.name.startsWith('_'));
       const items = await Promise.all(files.map(async (f) => { try { const { text } = await readFile(f.path); return { f, ...parsePost(text) }; } catch (e) { return { f, meta: {}, body: '' }; } }));
       items.sort((a, b) => String(b.meta.date || '').localeCompare(String(a.meta.date || '')));
-      open(h('h1', {}, 'Blog posts'),
-        h('p', {}, h('button', { class: 'btn btn--primary', type: 'button', onclick: () => editPost(null) }, '+ New post')),
-        items.length ? h('ul', { class: 'posts' }, items.map(({ f, meta }) => h('li', {}, h('button', { class: 'post', type: 'button', onclick: () => editPost(f.path) }, h('strong', {}, meta.title || f.name), h('span', {}, [meta.type, meta.date, meta.draft ? 'draft' : 'published'].filter(Boolean).join(' · '))))))
-          : h('p', { class: 'muted' }, 'No posts yet. Click "New post" to write the first one.'));
+      const tname = (m) => (coll.types.find(([v]) => v === m[coll.typeKey]) || [])[1] || m[coll.typeKey];
+      const sname = (m) => coll.statusKey ? (coll.statuses.find(([v]) => v === m[coll.statusKey]) || [])[1] : '';
+      open(h('h1', {}, coll.listTitle),
+        h('p', {}, h('button', { class: 'btn btn--primary', type: 'button', onclick: () => editEntry(collId, null) }, coll.newLabel)),
+        items.length ? h('ul', { class: 'posts' }, items.map(({ f, meta }) => h('li', {}, h('button', { class: 'post', type: 'button', onclick: () => editEntry(collId, f.path) }, h('strong', {}, meta.title || f.name), h('span', {}, [tname(meta), sname(meta), meta.date, meta.draft ? 'draft' : 'published'].filter(Boolean).join(' · '))))))
+          : h('p', { class: 'muted' }, coll.emptyText));
     } catch (e) { open(h('p', { class: 'banner banner--err' }, friendly(e))); }
   }
+  const showPosts = () => showEntries('posts');
 
-  async function editPost(path) {
-    loading();
-    let sha, post = { title: '', date: today(), type: 'article', summary: '', tags: [], publication: '', url: '', pdf: '', draft: false, body: '' };
+  async function editEntry(collId, path) {
+    const coll = COLLS[collId]; loading();
+    let sha, post = { title: '', date: today(), [coll.typeKey]: coll.types[0][0], ...(coll.statusKey ? { [coll.statusKey]: coll.statuses[0][0] } : {}), summary: '', tags: [], publication: '', url: '', repo: '', pdf: '', download: '', draft: false, body: '' };
     try {
       if (path) { const r = await readFile(path); sha = r.sha; const { meta, body } = parsePost(r.text); post = { ...post, ...meta, tags: Array.isArray(meta.tags) ? meta.tags : [], body }; }
     } catch (e) { return open(h('p', { class: 'banner banner--err' }, friendly(e))); }
@@ -244,61 +276,65 @@
     const f = {};
     const slugVal = path ? path.split('/').pop().replace(/\.md$/, '') : '';
     const text = (key, label, opts = {}) => { const id = uid(); f[key] = h(opts.area ? 'textarea' : 'input', { id, ...(opts.area ? { rows: opts.rows || 3 } : { type: opts.type || 'text' }), maxlength: opts.max, placeholder: opts.ph, oninput: markDirty }); f[key].value = Array.isArray(post[key]) ? post[key].join(', ') : (post[key] ?? ''); return h('div', { class: 'field' }, h('label', { for: id }, label), f[key], opts.hint && h('span', { class: 'hint' }, opts.hint)); };
-    const sel = uid(); f.type = h('select', { id: sel, onchange: markDirty }, TYPES.map(([v, l]) => h('option', { value: v }, l))); f.type.value = post.type;
-    const slugId = uid(); f.slug = h('input', { id: slugId, type: 'text', value: slugVal, ...(path ? { readonly: true, class: 'ro' } : {}), oninput: (e) => { e.target.dataset.touched = '1'; markDirty(); } });
+    const select = (key, label, options, hint) => { const id = uid(); f[key] = h('select', { id, onchange: markDirty }, options.map(([v, l]) => h('option', { value: v }, l))); f[key].value = post[key]; return h('div', { class: 'field' }, h('label', { for: id }, label), f[key], hint && h('span', { class: 'hint' }, hint)); };
+    const slugId = uid(); f.slug = h('input', { id: slugId, type: 'text', value: slugVal, ...(path ? { readonly: true, class: 'ro' } : {}), oninput: markDirty });
     const draftId = uid(); f.draft = h('input', { id: draftId, type: 'checkbox', checked: !!post.draft, onchange: markDirty });
     const body = h('textarea', { id: uid(), class: 'body', rows: 18, oninput: markDirty }); body.value = post.body; f.body = body;
-    const fileIn = h('input', { type: 'file', hidden: true, accept: 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml' });
-    const pdfIn = h('input', { type: 'file', hidden: true, accept: 'application/pdf' });
     const upload = async (file, dir) => {
       if (file.size > 8 * 1024 * 1024) throw new Error('That file is over 8 MB. Please use a smaller one.');
       const name = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-|-$/g, ''); const p = `public/${dir}/${name}`;
       await putFile(p, await fileToB64(file), `Upload ${name} via site editor`, await existingSha(p)); return `${dir}/${name}`;
     };
-    fileIn.addEventListener('change', async () => {
-      const file = fileIn.files[0]; if (!file) return; say('info', 'Uploading image…');
-      try { const site = await upload(file, 'assets/img/posts'); const md = `\n![Describe this image](${site})\n`; const pos = body.selectionStart ?? body.value.length; body.value = body.value.slice(0, pos) + md + body.value.slice(pos); markDirty(); say('ok', `Image uploaded and added to your post. Change "Describe this image" to a short description for screen readers.`); }
-      catch (e) { say('err', friendly(e)); } fileIn.value = '';
+    const imgIn = h('input', { type: 'file', hidden: true, accept: 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml' });
+    imgIn.addEventListener('change', async () => {
+      const file = imgIn.files[0]; if (!file) return; say('info', 'Uploading image…');
+      try { const site = await upload(file, 'assets/img/posts'); const md = `\n![Describe this image](${site})\n`; const pos = body.selectionStart ?? body.value.length; body.value = body.value.slice(0, pos) + md + body.value.slice(pos); markDirty(); say('ok', 'Image uploaded and added. Change "Describe this image" to a short description for screen readers.'); }
+      catch (e) { say('err', friendly(e)); } imgIn.value = '';
     });
-    pdfIn.addEventListener('change', async () => {
-      const file = pdfIn.files[0]; if (!file) return; say('info', 'Uploading PDF…');
-      try { const site = await upload(file, 'assets/papers'); f.pdf.value = site; markDirty(); say('ok', 'PDF uploaded and attached to this post.'); } catch (e) { say('err', friendly(e)); } pdfIn.value = '';
+    const extraBlocks = coll.extras.map((key) => {
+      const d = { ...FIELD_DEFS[key] }; if (key === 'url') { d.label = coll.urlLabel; d.hint = coll.urlHint; }
+      const block = [text(key, d.label, d)];
+      if (d.upload) { const fi = h('input', { type: 'file', hidden: true, accept: d.accept || undefined }); fi.addEventListener('change', async () => { const file = fi.files[0]; if (!file) return; say('info', 'Uploading…'); try { f[key].value = await upload(file, d.upload); markDirty(); say('ok', 'File uploaded and attached. Save to publish.'); } catch (e) { say('err', friendly(e)); } fi.value = ''; }); block.push(h('p', {}, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => fi.click() }, d.uploadLabel), fi)); }
+      return block;
     });
 
     const errs = h('p', { class: 'banner banner--err', role: 'alert', hidden: true });
     const save = h('button', { class: 'btn btn--primary', type: 'button', onclick: async () => {
-      const p = { title: f.title.value.trim(), date: f.date.value, type: f.type.value, summary: f.summary.value.trim(), tags: f.tags.value.split(',').map((x) => x.trim()).filter(Boolean), publication: f.publication.value.trim(), url: f.url.value.trim(), pdf: f.pdf.value.trim(), draft: f.draft.checked, body: f.body.value };
+      const p = { title: f.title.value.trim(), date: f.date.value, summary: f.summary.value.trim(), draft: f.draft.checked, body: f.body.value, [coll.typeKey]: f[coll.typeKey].value };
+      if (coll.statusKey) p[coll.statusKey] = f[coll.statusKey].value;
+      for (const k of coll.extras) p[k] = k === 'tags' ? f.tags.value.split(',').map((x) => x.trim()).filter(Boolean) : f[k].value.trim();
       const slug = path ? slugVal : slugify(f.slug.value || p.title);
       const problems = [];
       if (!p.title) problems.push('Add a title.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) problems.push('Choose a date.'); if (!p.summary) problems.push('Add a one or two sentence summary.');
-      if (p.url && !/^https:\/\//.test(p.url)) problems.push('The original link must start with https://'); if (p.pdf && !/^(https:\/\/|assets\/)/.test(p.pdf)) problems.push('The PDF must be an https link or an uploaded file.');
-      if (!p.body.trim() && !p.url && !p.pdf) problems.push('Write the post, or add a link to the original, or attach a PDF.'); if (!slug) problems.push('Add a web address name (letters, numbers and hyphens).');
+      for (const k of ['url', 'repo']) if (p[k] && !/^https:\/\//.test(p[k])) problems.push(`The ${k === 'repo' ? 'GitHub' : ''} link must start with https://`);
+      for (const k of ['pdf', 'download']) if (p[k] && !/^(https:\/\/|assets\/)/.test(p[k])) problems.push('The file must be an https link or an uploaded file.');
+      if (!p.body.trim() && !p.url && !p.pdf && !p.repo && !p.download) problems.push('Write some details, or add a link or a file.');
+      if (!slug) problems.push('Add a web address name (letters, numbers and hyphens).');
       if (problems.length) { errs.hidden = false; errs.textContent = problems.join(' '); errs.scrollIntoView({ block: 'nearest' }); return; } errs.hidden = true;
       save.disabled = true; say('info', 'Saving…');
-      try { const target = path || `content/posts/${slug}.md`; const sh = path ? sha : await existingSha(target); if (!path && sh) throw Object.assign(new Error('A post with that web address name already exists. Choose another.'), { status: 0 });
-        const r = await putFile(target, b64encode(serializePost(p)), `${path ? 'Edit' : 'Add'} post "${p.title}" via site editor`, sh); sha = r.content.sha; dirty = false; savedMsg();
-        if (!path) setTimeout(() => editPost(target), 50);
+      try { const target = path || `${coll.dir}/${slug}.md`; const sh = path ? sha : await existingSha(target); if (!path && sh) throw Object.assign(new Error('Something with that web address name already exists. Choose another.'), { status: 0 });
+        const r = await putFile(target, b64encode(serializeEntry(coll, p)), `${path ? 'Edit' : 'Add'} ${coll.single} "${p.title}" via site editor`, sh); sha = r.content.sha; dirty = false; savedMsg();
+        if (!path) setTimeout(() => editEntry(collId, target), 50);
       } catch (e) { say('err', friendly(e)); } finally { save.disabled = false; }
     } }, 'Save and publish');
-    const del = path && h('button', { class: 'btn btn--danger', type: 'button', onclick: async () => { if (!confirm('Delete this post permanently? You can recover it from GitHub history.')) return; try { await deleteFile(path, `Delete post "${post.title}" via site editor`, sha); dirty = false; showPosts(); } catch (e) { say('err', friendly(e)); } } }, 'Delete post');
+    const del = path && h('button', { class: 'btn btn--danger', type: 'button', onclick: async () => { if (!confirm(`Delete this ${coll.single} permanently? You can recover it from GitHub history.`)) return; try { await deleteFile(path, `Delete ${coll.single} "${post.title}" via site editor`, sha); dirty = false; showEntries(collId); } catch (e) { say('err', friendly(e)); } } }, `Delete ${coll.single}`);
 
-    open(h('h1', {}, path ? 'Edit post' : 'New post'), errs,
+    open(h('h1', {}, path ? `Edit ${coll.single}` : `New ${coll.single}`), errs,
       text('title', 'Title', { max: 140 }),
-      !path && h('div', { class: 'field' }, h('label', { for: slugId }, 'Web address name'), f.slug, h('span', { class: 'hint' }, 'Letters, numbers and hyphens, for example "why-consensus-matters". Leave blank to use the title. Cannot be changed later.')),
-      h('div', { class: 'row2' }, text('date', 'Date', { type: 'date' }), h('div', { class: 'field' }, h('label', { for: sel }, 'Type'), f.type, h('span', { class: 'hint' }, 'Free read and Research are labelled on the card.'))),
+      !path && h('div', { class: 'field' }, h('label', { for: slugId }, 'Web address name'), f.slug, h('span', { class: 'hint' }, 'Letters, numbers and hyphens, for example "my-first-idea". Leave blank to use the title. Cannot be changed later.')),
+      h('div', { class: 'row2' }, text('date', 'Date', { type: 'date' }), select(coll.typeKey, coll.typeLabel, coll.types, coll.typeHint)),
+      coll.statusKey && select(coll.statusKey, 'How finished is it?', coll.statuses, 'It is fine to share early. This label keeps it honest.'),
       text('summary', 'Short summary', { area: true, rows: 2, max: 300, hint: 'Shown on the card and in search results.' }),
-      h('div', { class: 'field' }, h('label', { for: f.body.id }, 'The post'), h('span', { class: 'hint' }, 'Plain text. Use ## for a heading, **bold**, *italic*, - for bullet points, [text](https://link) for links.'), f.body,
-        h('p', {}, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => fileIn.click() }, 'Insert an image'), fileIn)),
-      h('details', { class: 'more', open: !!(post.tags.length || post.publication || post.url || post.pdf) }, h('summary', {}, 'More options (tags, original link, PDF)'),
-        text('tags', 'Tags', { hint: 'Separate with commas.' }), text('publication', 'Publisher'), text('url', 'Link to the original', { type: 'url', ph: 'https://', hint: 'If it was first published elsewhere.' }),
-        text('pdf', 'PDF', { hint: 'Upload a paper, or paste an https link.' }), h('p', {}, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => pdfIn.click() }, 'Upload a PDF'), pdfIn)),
+      h('div', { class: 'field' }, h('label', { for: f.body.id }, coll.bodyLabel), h('span', { class: 'hint' }, coll.bodyHint), f.body,
+        h('p', {}, h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => imgIn.click() }, 'Insert an image'), imgIn)),
+      h('details', { class: 'more', open: !!(post.tags.length || post.publication || post.url || post.repo || post.pdf || post.download) }, h('summary', {}, 'Links, files and tags'), extraBlocks),
       h('div', { class: 'field field--check' }, f.draft, h('label', { for: draftId }, 'Keep as a draft (hidden from the site)')),
       h('div', { class: 'bar' }, save, del));
   }
 
   // ---- uploads ----------------------------------------------------------------------
   function showUploads() {
-    const dirSel = h('select', { id: 'dir' }, h('option', { value: 'assets/img/posts' }, 'Blog post image'), h('option', { value: 'assets/papers' }, 'Paper or PDF'), h('option', { value: 'assets/img' }, 'Other image (for example a portrait)'));
+    const dirSel = h('select', { id: 'dir' }, h('option', { value: 'assets/img/posts' }, 'Blog post image'), h('option', { value: 'assets/papers' }, 'Paper or PDF'), h('option', { value: 'assets/downloads' }, 'Template or download'), h('option', { value: 'assets/img' }, 'Other image (for example a portrait)'));
     const file = h('input', { id: 'file', type: 'file' }); const out = h('p', { class: 'muted' });
     const go = h('button', { class: 'btn btn--primary', type: 'button', onclick: async () => {
       const fl = file.files[0]; if (!fl) return say('err', 'Choose a file first.'); if (fl.size > 8 * 1024 * 1024) return say('err', 'That file is over 8 MB. Please use a smaller one.');

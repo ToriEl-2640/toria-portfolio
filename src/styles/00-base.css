@@ -14,7 +14,8 @@
   --line: #eaddc9; --line-dark: rgba(255, 250, 243, .2);
   --teal: #136a6f; --teal-2: #2a9d9a; --teal-soft: #d6f0ec;
   --gold: #e3a935; --bronze: #86570f; --gold-soft: #fbe6b4;
-  --coral: #b0412c; --clay: #e5745c; --coral-soft: #fbd9d1; --sage: #7db9a4;
+  --gold-tint: #fff3d6; --blue: #5b8fd0; --ink-end: #143e55;
+  --coral: #b0412c; --clay: #e5745c; --coral-soft: #fde5df; --sage: #7db9a4;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-text: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --maxw: 72rem; --gutter: clamp(1.25rem, 4vw, 2.5rem);

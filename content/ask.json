@@ -1,0 +1,15 @@
+{
+  "heading": "Ask me anything.",
+  "intro": "Got a question about Web3, finance, research, writing, starting something in Nigeria, or studying and working abroad? Ask it here. I set aside time each month to answer a batch, and I publish the answers so others can learn too.",
+  "how": [
+    "Send your question below. Your name and email are optional.",
+    "I read them in a monthly batch. Questions from Nigerians and from Web3 builders get my first look.",
+    "I answer a selection publicly. Tick the box if I may use your question, and I will leave your name off unless you say otherwise."
+  ],
+  "limits": "I can't answer everything or reply to everyone personally. This is general information from my own experience, not financial, legal or investment advice.",
+  "topics": ["Web3 and blockchain", "Finance and money", "Research and writing", "Business ideas in Nigeria", "Studying, working or moving abroad", "Something else"],
+  "consent": "You may share my question publicly (first name only, or no name).",
+  "emptyMessage": "No answers published yet. Be the first to ask.",
+  "homeTitle": "Ask me anything",
+  "homeText": "Send a question. I answer a selection each month, and questions from Nigerians and Web3 builders come first."
+}

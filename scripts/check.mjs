@@ -2,6 +2,7 @@
 // for content still to be completed. Usage: npm run build && npm run check
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkThemes } from './contrast.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -95,6 +96,10 @@ else {
 const css = fs.readFileSync(path.join(DIST, 'assets/css/main.css'), 'utf8');
 if (/@import|url\(\s*['"]?https?:/.test(css)) errors.push('CSS loads remote resources');
 
+// colour themes: every palette must pass WCAG AA
+const themeCheck = checkThemes();
+themeCheck.fails.forEach((f) => errors.push(f));
+
 // content configuration warnings
 if (/example\.com/.test(site.siteUrl) && !process.env.SITE_URL) warnings.push('siteUrl is still https://example.com: set it in content/site.json or SITE_URL before deploying (canonical, OG and sitemap use it)');
 if (!site.contact.email) warnings.push('contact.email not set: form falls back to a disabled state');
@@ -103,6 +108,7 @@ if (!site.portrait) warnings.push('portrait not set: placeholder shown');
 for (const s of site.social) if (!s.url) warnings.push(`social link "${s.label}" not set`);
 if (placeholders) warnings.push(`${placeholders} labelled placeholders are visible on the site (search for "To be added"/"to be added")`);
 
+console.log('Themes: ' + themeCheck.report.join('; '));
 console.log(`Checked ${pages.length} pages, ${linkCount} links, ${imgCount} images.`);
 warnings.forEach((w) => console.log(`  warn  ${w}`));
 errors.forEach((e) => console.log(`  ERROR ${e}`));

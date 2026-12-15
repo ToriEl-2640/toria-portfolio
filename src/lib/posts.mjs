@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wordCount } from './markdown.mjs';
 
-export const POST_TYPES = { article: 'Article', 'free-read': 'Free read', research: 'Research', note: 'Note' };
+export const POST_TYPES = { article: 'Article', 'free-read': 'Free read', research: 'Research', note: 'Note', 'ask-me': 'Ask me' };
 
-function parseFrontMatter(raw, file) {
+export function parseFrontMatter(raw, file) {
   const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw.replace(/\r\n?/g, '\n'));
   if (!m) throw new Error(`${file}: missing front matter (--- block) at the top`);
   const meta = {};

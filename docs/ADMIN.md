@@ -21,11 +21,24 @@ The page is public, but it does nothing without your GitHub access token. It is 
 | I want to… | Where |
 |---|---|
 | Write a blog post, free read or research paper | Blog posts, then New post. Use "Insert an image" and "Upload a PDF" |
+| Publish an answer to a reader's question | Blog posts, then New post, and set the type to "Ask me answer" |
+| Drop in a tool, template, business idea or proposal | Free tools and templates, then New item (see below) |
+| Change the colours of the whole site | Site, bio and contact, then Theme (Bloom, Emerald or Sunrise) |
+| Change the Ask me page text and topics | Ask me page |
 | Change my headline, intro, bio, email, LinkedIn, form address | Site, bio and contact |
 | Add or reorder jobs | Experience |
 | Add a project or experiment | Projects |
 | Fill in thesis details | Case studies, then defi-ecological-impact |
 | Add a portrait | Upload images and PDFs ("Other image"), then paste the path into "Portrait" under Site, bio and contact |
+
+## Free tools and templates
+This is your place for anything you are inspired to make. Click **New item**, then:
+- **What is it?** Tool, Game, Template, Business idea, Proposal, Idea or Resource.
+- **How finished is it?** "Just an idea", "In progress" or "Ready to use". Half-finished is welcome, and the label keeps it honest.
+- Only the title, date and short summary are needed for a quick idea. Add details, a link, a GitHub link or a file to download whenever you like.
+- Add the tag `nigeria` or `web3` and the item appears under the "For Nigerians" or "For Web3 builders" filter.
+- Tick **Keep as a draft** to save something without showing it.
+- Business ideas, proposals and ideas automatically carry a note that they are not financial, legal or investment advice. Don't publish anything confidential (for example investor documents).
 
 Lists have **Add**, **Remove** and up/down arrows. Fields shown greyed out (for example a case study's address name) are fixed on purpose, because changing them would break links.
 

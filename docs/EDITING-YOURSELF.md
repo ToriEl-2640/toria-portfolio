@@ -42,6 +42,8 @@ Install Node 20+, clone the repo, then `npm run build` and `npm run preview` to 
 | Fill in thesis details | `content/case-studies/defi-ecological-impact.json` |
 | Publish a blog post, free read or research paper | New file in `content/posts/` (see below) |
 | Change the artwork | `art.seed` in `content/site.json` |
+| Add a tool, template or business idea | New file in `content/library/` (copy `_template.md`), or use the site editor |
+| Switch the colour theme | `theme` in `content/site.json` (bloom, emerald or sunrise) |
 | Add a portrait | Upload to `public/assets/img/`, then set `portrait` in `content/site.json` |
 
 ### Publish a blog post

@@ -1,0 +1,20 @@
+/* Colour themes. "sunrise" is the default set in 00-base.css.
+   Choose one with "theme" in content/site.json (sunrise, bloom or emerald). */
+html[data-theme="bloom"] {
+  --ivory: #fffaf9; --paper: #fffdfc; --tint: #f7ebf0;
+  --mint: #efe9f8; --peach: #fde8e1; --sky: #e9eefb; --blush: #fbe4ec;
+  --ink: #2a1b3d; --ink-2: #44305e; --ink-end: #5a2f6e; --text: #2b2433; --muted: #5b5266;
+  --line: #ecdde6; --line-dark: rgba(255, 250, 249, .2);
+  --teal: #6b3a8c; --teal-2: #9b6bc2; --teal-soft: #eadff5;
+  --gold: #e6a93a; --bronze: #80520d; --gold-soft: #fbe6b8; --gold-tint: #fff1d6;
+  --coral: #a62f52; --clay: #e56f93; --coral-soft: #fbd5df; --sage: #86bba9; --blue: #6d8fd6;
+}
+html[data-theme="emerald"] {
+  --ivory: #fbf9f3; --paper: #fffefb; --tint: #f1ebdc;
+  --mint: #e1f2e9; --peach: #fbeadb; --sky: #e3eff2; --blush: #f8e5de;
+  --ink: #0f2b25; --ink-2: #1b4a40; --ink-end: #154438; --text: #1f2d29; --muted: #52615c;
+  --line: #e4dcc8; --line-dark: rgba(251, 249, 243, .2);
+  --teal: #0f6a54; --teal-2: #2ba382; --teal-soft: #d3eee3;
+  --gold: #d9a22b; --bronze: #7c5409; --gold-soft: #f7e3b0; --gold-tint: #fbf0d2;
+  --coral: #a4501c; --clay: #e0894a; --coral-soft: #fbe7d9; --sage: #8dbfa8; --blue: #5d95b5;
+}

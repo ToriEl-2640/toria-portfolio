@@ -26,7 +26,7 @@
   // ---- Active nav link while scrolling (home page) -----------------------
   const links = new Map($$('[data-navlink]').map((a) => [a.dataset.navlink, a]));
   if (document.body.classList.contains('is-home') && 'IntersectionObserver' in window) {
-    const ids = ['home', 'about', 'journey', 'expertise', 'portfolio', 'research', 'writing', 'contact'];
+    const ids = ['home', 'about', 'journey', 'expertise', 'portfolio', 'research', 'writing', 'free', 'contact'];
     const secs = ids.map((id) => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -202,66 +202,93 @@
     });
   });
 
-  // ---- Contact form -------------------------------------------------------
-  const form = $('[data-contact-form]');
-  if (!form) return;
-  const status = $('[data-form-status]', form);
-  const submit = $('[data-submit]', form);
-  const endpoint = form.dataset.endpoint;
-  const email = form.dataset.email;
-  const say = (kind, msg) => { status.className = `form__status is-${kind}`; status.textContent = msg; };
-
-  if (!endpoint && !email) {
-    submit.disabled = true;
-    say('info', 'The contact form is not connected yet. Please check back soon, or use one of the links beside it.');
+  // ---- Free Corner filters ----------------------------------------------------
+  const libList = $('[data-lib-list]');
+  if (libList) {
+    const sel = { audience: 'all', kind: 'all', status: 'all' };
+    const search = $('[data-lib-search]');
+    const apply = () => {
+      const q = search ? search.value.trim().toLowerCase() : ''; let shown = 0;
+      $$('.libcard', libList).forEach((c) => {
+        const ok = (sel.audience === 'all' || (c.dataset.tags || '').split(' ').includes(sel.audience))
+          && (sel.kind === 'all' || c.dataset.kind === sel.kind) && (sel.status === 'all' || c.dataset.status === sel.status)
+          && (!q || (c.dataset.search || '').includes(q));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      const empty = $('[data-lib-empty]'); if (empty) empty.hidden = shown > 0;
+    };
+    $$('[data-lib-group]').forEach((g) => g.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lib-filter]'); if (!b) return;
+      sel[g.dataset.libGroup] = b.dataset.libFilter;
+      $$('[data-lib-filter]', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
+    }));
+    if (search) search.addEventListener('input', apply);
   }
-  const validators = {
-    name: (v) => v.trim().length >= 2 || 'Please enter your name.',
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address.',
-    reason: (v) => !!v || 'Please choose a reason for contacting.',
-    message: (v) => v.trim().length >= 10 || 'Please write a message of at least 10 characters.',
-  };
-  const fieldError = (input, msg) => {
-    const f = input.closest('.field');
-    let err = $('.field__error', f);
-    if (msg) {
-      if (!err) { err = document.createElement('p'); err.className = 'field__error'; err.id = `${input.id}-err`; f.appendChild(err); }
-      err.textContent = msg; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', err.id);
-    } else { if (err) err.remove(); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
-  };
-  $$('input, select, textarea', form).forEach((i) => i.addEventListener('blur', () => { const v = validators[i.name]; if (v) { const r = v(i.value); fieldError(i, r === true ? '' : r); } }));
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!endpoint && !email) return;
-    const data = Object.fromEntries(new FormData(form).entries());
-    let first = null;
-    Object.keys(validators).forEach((k) => {
-      const input = form.elements[k];
-      const r = validators[k](data[k] || '');
-      fieldError(input, r === true ? '' : r);
-      if (r !== true && !first) first = input;
-    });
-    if (first) { say('error', 'Please check the highlighted fields.'); first.focus(); return; }
-    if (data.website) { say('success', 'Thank you. Your message has been sent.'); form.reset(); return; } // honeypot: silently drop
-    const payload = { name: data.name.trim(), email: data.email.trim(), organisation: (data.organisation || '').trim(), reason: data.reason, message: data.message.trim() };
-
-    if (!endpoint) {
-      const body = `${payload.message}\n\n${payload.name}${payload.organisation ? `, ${payload.organisation}` : ''}\n${payload.email}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(payload.reason)}&body=${encodeURIComponent(body)}`;
-      say('success', 'Your email app should open with the message ready to send. If it does not, write to ' + email + ' directly.');
-      return;
+  // ---- Forms (contact and ask me) -----------------------------------------------
+  function setupForm(form, { validators, payload, mailSubject, mailBody, okMessage }) {
+    const status = $('[data-form-status]', form);
+    const submit = $('[data-submit]', form);
+    const endpoint = form.dataset.endpoint;
+    const email = form.dataset.email;
+    const label = submit.textContent;
+    const say = (kind, msg) => { status.className = `form__status is-${kind}`; status.textContent = msg; };
+    if (!endpoint && !email) {
+      submit.disabled = true;
+      say('info', 'This form is not connected yet. Please check back soon, or use one of the other ways to get in touch.');
     }
-    submit.disabled = true; submit.textContent = 'Sending…'; say('info', 'Sending your message…');
-    try {
-      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctl.signal });
-      clearTimeout(to);
-      if (!res.ok) throw new Error(String(res.status));
-      say('success', 'Thank you. Your message has been sent and I will reply as soon as I can.');
-      form.reset();
-    } catch (err) {
-      say('error', 'Sorry, the message could not be sent. Please try again' + (email ? `, or email ${email} directly.` : ' in a moment.'));
-    } finally { submit.disabled = false; submit.textContent = 'Send message'; }
-  });
+    const fieldError = (input, msg) => {
+      const f = input.closest('.field'); let err = $('.field__error', f);
+      if (msg) {
+        if (!err) { err = document.createElement('p'); err.className = 'field__error'; err.id = `${input.id}-err`; f.appendChild(err); }
+        err.textContent = msg; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', err.id);
+      } else { if (err) err.remove(); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+    };
+    $$('input, select, textarea', form).forEach((i) => i.addEventListener('blur', () => { const v = validators[i.name]; if (v) { const r = v(i.value); fieldError(i, r === true ? '' : r); } }));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!endpoint && !email) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.public = form.elements.public ? form.elements.public.checked : undefined;
+      let first = null;
+      Object.keys(validators).forEach((k) => {
+        const input = form.elements[k]; const r = validators[k](data[k] || '');
+        fieldError(input, r === true ? '' : r); if (r !== true && !first) first = input;
+      });
+      if (first) { say('error', 'Please check the highlighted fields.'); first.focus(); return; }
+      if (data.website) { say('success', okMessage); form.reset(); return; } // honeypot: silently drop
+      const body = payload(data);
+      if (!endpoint) {
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(mailSubject(data))}&body=${encodeURIComponent(mailBody(data))}`;
+        say('success', 'Your email app should open with the message ready to send. If it does not, write to ' + email + ' directly.');
+        return;
+      }
+      submit.disabled = true; submit.textContent = 'Sending…'; say('info', 'Sending…');
+      try {
+        const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+        clearTimeout(to);
+        if (!res.ok) throw new Error(String(res.status));
+        say('success', okMessage); form.reset();
+      } catch (err) {
+        say('error', 'Sorry, that could not be sent. Please try again' + (email ? `, or email ${email} directly.` : ' in a moment.'));
+      } finally { submit.disabled = false; submit.textContent = label; }
+    });
+  }
+  const need = (n, msg) => (v) => v.trim().length >= n || msg;
+  const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address.';
+  $$('[data-contact-form]').forEach((form) => setupForm(form, {
+    validators: { name: need(2, 'Please enter your name.'), email: validEmail, reason: (v) => !!v || 'Please choose a reason for contacting.', message: need(10, 'Please write a message of at least 10 characters.') },
+    payload: (d) => ({ name: d.name.trim(), email: d.email.trim(), organisation: (d.organisation || '').trim(), reason: d.reason, message: d.message.trim() }),
+    mailSubject: (d) => d.reason,
+    mailBody: (d) => `${d.message.trim()}\n\n${d.name.trim()}${d.organisation ? `, ${d.organisation.trim()}` : ''}\n${d.email.trim()}`,
+    okMessage: 'Thank you. Your message has been sent and I will reply as soon as I can.',
+  }));
+  $$('[data-ask-form]').forEach((form) => setupForm(form, {
+    validators: { question: need(10, 'Please write your question (at least 10 characters).'), topic: (v) => !!v || 'Please choose a topic.', email: (v) => !v.trim() || validEmail(v) },
+    payload: (d) => ({ kind: 'ask-me', topic: d.topic, question: d.question.trim(), name: (d.name || '').trim(), email: (d.email || '').trim(), canPublish: !!d.public }),
+    mailSubject: (d) => `Ask me: ${d.topic}`,
+    mailBody: (d) => `${d.question.trim()}\n\nFrom: ${(d.name || 'anonymous').trim()} ${(d.email || '').trim()}\nOK to publish: ${d.public ? 'yes' : 'no'}`,
+    okMessage: 'Thank you. I have your question. I answer a selection each month.',
+  }));
 })();

@@ -106,6 +106,8 @@ export function footer(ctx) {
         ${site.nav.map((n) => html`<li><a href="${link(n.href)}">${n.label}</a></li>`)}
         <li><a href="${link('case-studies/')}">Case Studies</a></li>
         <li><a href="${link('blog/')}">Blog</a></li>
+        <li><a href="${link('library/')}">Free Corner</a></li>
+        <li><a href="${link('ask/')}">Ask me</a></li>
       </ul>
     </nav>
     <div>
@@ -116,7 +118,7 @@ export function footer(ctx) {
   <div class="container site-footer__share">${shareBlock(ctx)}</div>
   <div class="container site-footer__base">
     <p>© ${year} ${site.name}. All rights reserved.</p>
-    <span class="site-footer__meta"><a class="owner-link" href="${link('admin/')}">Owner sign in</a><a class="to-top" href="#main" data-to-top>${icon('up', 'icon icon--sm')} Back to top</a></span>
+    <a class="to-top" href="#main" data-to-top>${icon('up', 'icon icon--sm')} Back to top</a>
   </div>
 </footer>`;
 }

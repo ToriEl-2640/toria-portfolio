@@ -1,0 +1,14 @@
+{
+  "heading": "Free tools, templates and ideas.",
+  "intro": "Things I make and share freely: tools to use, templates to copy, and ideas and proposals to build on. Half-finished is welcome here. Every item says how ready it is.",
+  "indexTitle": "The Free Corner",
+  "indexIntro": "Tools to use, templates to copy, and ideas to build on. Filter by type or how finished it is, or search.",
+  "emptyMessage": "Nothing here yet. Tools, templates and ideas will appear as they are added.",
+  "ideaDisclaimer": "Ideas, proposals and drafts are shared for discussion only. They are not financial, legal or investment advice, and nothing here is guaranteed to work. Do your own research before you act.",
+  "wipNote": "This is a work in progress, shared early. Things may change or be unfinished.",
+  "homeCount": 3,
+  "audiences": [
+    { "id": "nigeria", "label": "For Nigerians" },
+    { "id": "web3", "label": "For Web3 builders" }
+  ]
+}

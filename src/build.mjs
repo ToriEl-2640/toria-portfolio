@@ -7,8 +7,10 @@ import { makeCtx, page } from './lib/shell.mjs';
 import * as S from './components/sections.mjs';
 import { caseStudyPage, caseStudyIndex } from './components/casestudy.mjs';
 import * as B from './components/blog.mjs';
+import * as F from './components/free.mjs';
 import { esc } from './lib/html.mjs';
 import { generateArt, pickGaps } from './lib/art.mjs';
+import { brandAssets } from './lib/brand.mjs';
 import { buildPdf } from './lib/pdf.mjs';
 
 const DIST = path.join(ROOT, 'dist');
@@ -24,12 +26,16 @@ const cssDir = path.join(ROOT, 'src/styles');
 write('assets/css/main.css', fs.readdirSync(cssDir).filter((f) => f.endsWith('.css')).sort().map((f) => fs.readFileSync(path.join(cssDir, f), 'utf8')).join('\n'));
 for (const f of fs.readdirSync(path.join(ROOT, 'src/client'))) write(`assets/js/${f}`, fs.readFileSync(path.join(ROOT, 'src/client', f)));
 
+const brand = brandAssets(site.theme);
+write('favicon.svg', brand.favicon);
+write('assets/img/og-image.png', brand.og);
+write('assets/img/apple-touch-icon.png', brand.touch);
 const urls = [];
 
 // Home
 {
   const ctx = makeCtx(content, '', true);
-  const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['research', S.research], ['writing', B.writing], ['contribute', S.contribute], ['achievements', S.achievements]];
+  const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['research', S.research], ['writing', B.writing], ['free', F.freeCorner], ['contribute', S.contribute], ['achievements', S.achievements]];
   const artCfg = site.art || { seed: 1, bands: 0 };
   const artSeed = artCfg.seed === 'build' ? Date.now() % 1e9 : Number(artCfg.seed) || 1;
   const gaps = new Map(pickGaps(order.map(([id]) => id), artCfg.bands, artSeed).map((g) => [g.after, g.seed]));
@@ -81,6 +87,20 @@ const urls = [];
   const baseP = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
   const itemUrl = (p) => p.hasPage ? `${site.siteUrl}${baseP}blog/${p.slug}/` : (p.url || `${site.siteUrl}${baseP}${p.pdf}`);
   write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}: writing</title><link>${site.siteUrl}${baseP}blog/</link><description>${esc(content.blog.indexIntro)}</description>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(itemUrl(p))}</link><guid>${esc(itemUrl(p))}</guid><pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('\n')}\n</channel></rss>\n`);
+}
+// Free Corner and Ask me
+{
+  const ctx = makeCtx(content, 'library/', false);
+  write('library/index.html', page(ctx, { title: `${content.library.indexTitle} | ${site.name}`, description: content.library.indexIntro + ' Free, by ' + site.name + '.', path: 'library/', body: F.libraryIndex(ctx) }));
+  urls.push('library/');
+  for (const it of content.libraryItems.filter((i) => i.hasPage)) {
+    const p = `library/${it.slug}/`; const c = makeCtx(content, p, false);
+    write(`${p}index.html`, page(c, { title: `${it.title} | ${site.name}`, description: it.summary.length < 50 ? `${it.summary} Free, by ${site.name}.` : it.summary, path: p, ogType: 'article', body: F.libraryPage(c, it) }));
+    urls.push(p);
+  }
+  const a = makeCtx(content, 'ask/', false);
+  write('ask/index.html', page(a, { title: `Ask me anything | ${site.name}`, description: content.ask.intro, path: 'ask/', body: F.askPage(a) }));
+  urls.push('ask/');
 }
 // 404
 {
