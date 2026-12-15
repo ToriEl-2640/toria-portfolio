@@ -88,6 +88,22 @@ const urls = [];
   write('404.html', page(ctx, { title: `Page not found | ${site.name}`, description: 'The page you were looking for does not exist. Return to the home page or browse the case studies.', path: '404.html',
     body: html`<section class="section"><div class="container narrow"><p class="eyebrow">404</p><h1 class="display">That page isn't here.</h1><p class="lede">It may have moved. Try the home page or the case studies.</p><p><a class="btn btn--primary" href="${ctx.link('#home')}">Back to home</a> <a class="btn btn--outline" href="${ctx.link('case-studies/')}">Case studies</a></p></div></section>` }));
 }
+// Private editor at /admin/ (needs a GitHub token to do anything; not indexed, not in the sitemap)
+{
+  const a = site.admin;
+  if (a) {
+    const bp = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
+    for (const f of ['admin.js', 'admin.css']) write(`assets/admin/${f}`, fs.readFileSync(path.join(ROOT, 'src/admin', f)));
+    write('admin/index.html', `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site editor</title><meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="${bp}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${bp}assets/admin/admin.css"></head>
+<body><div id="app" data-repo="${esc(a.repo)}" data-branch="${esc(a.branch)}"><noscript>The site editor needs JavaScript.</noscript></div>
+<script src="${bp}assets/admin/admin.js" defer></script></body></html>
+`);
+  }
+}
 // SEO files
 const base = site.basePath.endsWith('/') ? site.basePath : site.basePath + '/';
 const today = new Date().toISOString().slice(0, 10);

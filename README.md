@@ -21,6 +21,7 @@ Requires Node 20+.
 | `src/styles/` | Design tokens and CSS, concatenated in filename order |
 | `src/client/main.js` | Progressive-enhancement behaviour (menu, filters, form, counters) |
 | `public/` | Copied as-is: favicon, images |
+| `src/admin/` | The private form-based editor served at `/admin/` |
 | `scripts/` | `check.mjs` QA gate, `images.mjs` image tooling, `preview.mjs` server |
 
-Docs: [EDITING YOURSELF](docs/EDITING-YOURSELF.md) · [UPDATING](docs/UPDATING.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [QA REPORT](docs/QA-REPORT.md) · [CONTENT TO-DO](docs/CONTENT-TODO.md)
+Docs: [SITE EDITOR](docs/ADMIN.md) · [EDITING YOURSELF](docs/EDITING-YOURSELF.md) · [UPDATING](docs/UPDATING.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [QA REPORT](docs/QA-REPORT.md) · [CONTENT TO-DO](docs/CONTENT-TODO.md)

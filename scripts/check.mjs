@@ -30,6 +30,10 @@ function resolveInternal(from, href) {
 let linkCount = 0, imgCount = 0, placeholders = 0;
 for (const [f, h] of htmlOf) {
   const p = rel(f);
+  if (p.startsWith('admin')) {
+    if (!/noindex/.test(h) || !/connect-src https:\/\/api\.github\.com;/.test(h) || /unsafe-inline|unsafe-eval/.test(h)) err(p, 'admin page must be noindex with a strict CSP');
+    continue;
+  }
   const count = (re) => (h.match(re) || []).length;
   if (!/<title>[^<]{10,}<\/title>/.test(h)) err(p, 'missing or short <title>');
   const title = (h.match(/<title>([^<]*)/) || [])[1] || '';
@@ -79,7 +83,7 @@ for (const [f, h] of htmlOf) {
 // sitemap / robots / CV
 for (const f of ['sitemap.xml', 'robots.txt', 'favicon.svg', 'assets/Victoria-Eloho-CV.pdf', 'assets/img/og-image.png']) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
 const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
-const nPages = pages.filter((f) => !f.endsWith('404.html')).length;
+const nPages = pages.filter((f) => !f.endsWith('404.html') && !rel(f).startsWith('admin')).length;
 if ((sm.match(/<loc>/g) || []).length !== nPages) errors.push(`sitemap lists ${(sm.match(/<loc>/g) || []).length} URLs but ${nPages} pages exist`);
 const pdf = fs.readFileSync(path.join(DIST, 'assets/Victoria-Eloho-CV.pdf'));
 if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) || !pdf.toString('latin1').includes('%%EOF')) errors.push('CV PDF is malformed');

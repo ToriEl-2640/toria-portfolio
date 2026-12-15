@@ -15,9 +15,12 @@ Only people with **write access to the GitHub repository** can change it. Today 
 5. Check Settings, then Collaborators now and then. It should list only you.
 6. Optional extra safety: Settings, then Branches, then add a rule for `main` that requires a pull request. Then even your own account cannot change the live site by accident.
 
-## Three ways to edit
+## Easiest: the site editor
+Open `/admin/` on your site, sign in with your token, and use the forms. Setup takes two minutes: see [ADMIN.md](ADMIN.md). The options below are alternatives.
 
-### A. In the browser on GitHub (simplest)
+## Other ways to edit
+
+### A. In the browser on GitHub
 1. Go to https://github.com/ToriEl-2640/toria-portfolio and sign in.
 2. Open the file (see the table below), click the pencil icon, make your change.
 3. Click **Commit changes**. Leave "Commit directly to the main branch" selected.

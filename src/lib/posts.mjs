@@ -14,6 +14,8 @@ function parseFrontMatter(raw, file) {
     const kv = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(line);
     if (!kv) throw new Error(`${file}: cannot read front matter line "${line}"`);
     let v = kv[2].trim();
+    const quoted = /^(["']).*\1$/.test(v);
+    if (!quoted) v = v.replace(/\s+#.*$/, ''); // allow trailing "# comments" on unquoted values
     if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(',').map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
     else if (/^(true|false)$/.test(v)) v = v === 'true';
     else v = v.replace(/^["']|["']$/g, '');

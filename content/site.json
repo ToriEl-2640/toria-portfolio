@@ -20,7 +20,11 @@
     "portfolio"
   ],
   "showPlaceholders": true,
-  "art": { "seed": 11, "bands": 3, "note": "Change seed to reshuffle the artwork and where it appears. Use \"build\" to reshuffle on every build." },
+  "art": {
+    "seed": 11,
+    "bands": 3,
+    "note": "Change seed to reshuffle the artwork and where it appears. Use \"build\" to reshuffle on every build."
+  },
   "hero": {
     "eyebrow": "Finance · Research · Emerging technology",
     "headline": "Researching ideas. Understanding finance. Exploring what technology makes possible.",
@@ -156,5 +160,9 @@
         "note": "Graduated with Cum Laude distinction."
       }
     ]
+  },
+  "admin": {
+    "repo": "ToriEl-2640/toria-portfolio",
+    "branch": "main"
   }
 }
