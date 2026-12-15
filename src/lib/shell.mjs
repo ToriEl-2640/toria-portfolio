@@ -20,7 +20,7 @@ export function page(ctx, { title, description, path: pagePath, body, jsonLd, og
   const csp = `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${endpoint}; form-action 'self' ${endpoint}; base-uri 'self'; object-src 'none'`.replace(/\s+;/g, ';');
   const canonical = abs(pagePath);
   const theme = site.theme || 'sunrise';
-  const themeColor = { sunrise: '#12263a', bloom: '#2a1b3d', emerald: '#0f2b25' }[theme] || '#12263a';
+  const themeColor = { sunrise: '#12263a', bloom: '#2a1b3d', emerald: '#0f2b25', tangerine: '#2b1a3a' }[theme] || '#12263a';
   return '<!doctype html>\n' + html`<html lang="${site.language}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">

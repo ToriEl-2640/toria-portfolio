@@ -18,3 +18,13 @@ html[data-theme="emerald"] {
   --gold: #d9a22b; --bronze: #7c5409; --gold-soft: #f7e3b0; --gold-tint: #fbf0d2;
   --coral: #a4501c; --clay: #e0894a; --coral-soft: #fbe7d9; --sage: #8dbfa8; --blue: #5d95b5;
 }
+/* Tangerine: warm orange with deep plum text and accents */
+html[data-theme="tangerine"] {
+  --ivory: #fffaf3; --paper: #fffdf9; --tint: #fbeedc;
+  --mint: #f2ebf8; --peach: #fee8d4; --sky: #fff2d6; --blush: #fde3da;
+  --ink: #2b1a3a; --ink-2: #4a2d63; --ink-end: #4a2a5e; --text: #2d2433; --muted: #5f5160;
+  --line: #efdfcf; --line-dark: rgba(255, 250, 243, .2);
+  --teal: #ad4509; --teal-2: #f08a24; --teal-soft: #fde4cc;
+  --gold: #f2b134; --bronze: #85500b; --gold-soft: #fde7b5; --gold-tint: #fff1d3;
+  --coral: #8e2f6d; --clay: #e9703e; --coral-soft: #f7dcee; --sage: #b7a1d8; --blue: #8a6fc4;
+}
