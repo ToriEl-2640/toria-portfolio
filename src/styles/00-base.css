@@ -6,15 +6,19 @@
    @font-face rule below and put its name first in --font-display / --font-text
    (see docs/UPDATING.md). */
 :root {
-  --ivory: #f6f1e7; --paper: #fbf8f1; --tint: #efe8d9;
-  --ink: #0e1a26; --ink-2: #1b2b3a; --text: #1d2833; --muted: #55616c;
-  --line: #d9d0bd; --line-dark: rgba(246, 241, 231, .18);
-  --teal: #1f5f66; --teal-2: #2f7f88; --teal-soft: #dcebea;
-  --gold: #b09255; --bronze: #7a5c1f; --gold-soft: #efe4c8;
+  /* Friendly, professional palette: warm cream, deep navy ink, teal, coral and sunny gold,
+     with soft tints (mint, peach, sky, blush) for section backgrounds. */
+  --ivory: #fffaf3; --paper: #fffdf9; --tint: #fbeede;
+  --mint: #e3f3ee; --peach: #fde9db; --sky: #e6f0fb; --blush: #fce7e4;
+  --ink: #12263a; --ink-2: #1d3b57; --text: #22303c; --muted: #536170;
+  --line: #eaddc9; --line-dark: rgba(255, 250, 243, .2);
+  --teal: #136a6f; --teal-2: #2a9d9a; --teal-soft: #d6f0ec;
+  --gold: #e3a935; --bronze: #86570f; --gold-soft: #fbe6b4;
+  --coral: #b0412c; --clay: #e5745c; --coral-soft: #fbd9d1; --sage: #7db9a4;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-text: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --maxw: 72rem; --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --radius: 4px; --header-h: 4.25rem;
+  --radius: 10px; --header-h: 4.25rem;
   --ease: cubic-bezier(.2, .6, .2, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,6 +46,7 @@ code { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; background: r
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
 .section { padding-block: clamp(4rem, 9vw, 7.5rem); }
 .section--tint { background: var(--paper); border-block: 1px solid var(--line); }
+.section--mint { background: var(--mint); } .section--peach { background: var(--peach); } .section--sky { background: var(--sky); } .section--blush { background: var(--blush); }
 .section--dark { background: var(--ink); color: #dfe5ea; }
 .section--dark .lede { color: #b9c4cc; }
 .section--dark a { color: var(--gold-soft); }

@@ -12,7 +12,7 @@ export function hero(ctx) {
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>${h.eyebrow}</p>
-      <p class="hero__name">${site.name}</p>
+      <p class="hero__name"><span class="hero__hello">${h.greeting || 'Hello, I\'m'}</span> ${site.name}</p>
       <p class="hero__descriptor">${site.heroDescriptor}</p>
       <h1 id="hero-title" class="hero__title">${h.headline}</h1>
       <p class="hero__intro">${h.intro}</p>
@@ -77,7 +77,7 @@ export function about(ctx) {
 
 export function journey(ctx) {
   const { experience: ex } = ctx.content;
-  return html`<section class="section section--tint" id="journey" aria-labelledby="journey-title">
+  return html`<section class="section section--mint" id="journey" aria-labelledby="journey-title">
   <div class="container">
     ${sectionHead({ num: '02', label: 'Journey', title: html`<span id="journey-title">Finance, media, blockchain, research and technology.</span>`, intro: 'A path that moved from financial management into blockchain education, documentation and research, and now into building digital products.' })}
     <div class="timeline-tools"><button class="btn btn--quiet" type="button" data-toggle-all="timeline" aria-pressed="false">Expand all</button></div>
@@ -166,7 +166,7 @@ export function projectCard(ctx, p, i) {
 export function portfolio(ctx) {
   const { projects } = ctx.content;
   const featured = projects.projects.filter((p) => p.featured);
-  return html`<section class="section section--tint" id="portfolio" aria-labelledby="portfolio-title">
+  return html`<section class="section section--peach" id="portfolio" aria-labelledby="portfolio-title">
   <div class="container">
     ${sectionHead({ num: '04', label: 'Portfolio', title: html`<span id="portfolio-title">Featured projects</span>`, intro: 'Two flagship pieces of work up front: a released product and a postgraduate thesis. Everything else is in the catalogue below and in the full case studies.' })}
     <div class="projects">${featured.map((p, i) => projectCard(ctx, p, i))}</div>
@@ -224,7 +224,7 @@ export function contribute(ctx) {
 
 export function achievements(ctx) {
   const a = ctx.content.achievements;
-  return html`<section class="section section--tint" id="achievements" aria-labelledby="ach-title">
+  return html`<section class="section section--blush" id="achievements" aria-labelledby="ach-title">
   <div class="container">
     ${sectionHead({ num: '08', label: 'Achievements', title: html`<span id="ach-title">Selected achievements</span>`, intro: 'Verifiable items only. Edit content/achievements.json to add more.' })}
     <div class="ach-grid">

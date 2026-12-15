@@ -116,7 +116,7 @@ export function footer(ctx) {
   <div class="container site-footer__share">${shareBlock(ctx)}</div>
   <div class="container site-footer__base">
     <p>© ${year} ${site.name}. All rights reserved.</p>
-    <a class="to-top" href="#main" data-to-top>${icon('up', 'icon icon--sm')} Back to top</a>
+    <span class="site-footer__meta"><a class="owner-link" href="${link('admin/')}">Owner sign in</a><a class="to-top" href="#main" data-to-top>${icon('up', 'icon icon--sm')} Back to top</a></span>
   </div>
 </footer>`;
 }

@@ -30,7 +30,7 @@ export function postCard(ctx, p) {
 export function writing(ctx) {
   const { blog, posts } = ctx.content;
   const latest = posts.slice(0, blog.homeCount);
-  return html`<section class="section section--tint" id="writing" aria-labelledby="writing-title">
+  return html`<section class="section section--sky" id="writing" aria-labelledby="writing-title">
   <div class="container">
     ${sectionHead({ num: '06', label: 'Writing', title: html`<span id="writing-title">${blog.heading}</span>`, intro: blog.intro })}
     ${latest.length

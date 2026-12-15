@@ -26,6 +26,7 @@
     "note": "Change seed to reshuffle the artwork and where it appears. Use \"build\" to reshuffle on every build."
   },
   "hero": {
+    "greeting": "Hello, I'm",
     "eyebrow": "Finance · Research · Emerging technology",
     "headline": "Researching ideas. Understanding finance. Exploring what technology makes possible.",
     "intro": "I work at the intersection of finance, research and emerging technology, exploring complex ideas and turning them into practical insights and digital solutions.",
