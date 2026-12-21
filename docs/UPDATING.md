@@ -42,7 +42,7 @@ Files in `content/library/` (Markdown with a short header, like blog posts; copy
 `/ask/` has a question form (same delivery settings as the contact form: `contact.formEndpoint` or `contact.email` in `content/site.json`) and lists published answers. Publish an answer as a blog post with `type: ask-me`. The page text and topic list are in `content/ask.json`.
 
 ## Colour themes
-`"theme"` in `content/site.json` is `lagoon`, `cobalt`, `tangerine`, `bloom`, `emerald` or `sunrise`. Palettes live in `src/styles/60-themes.css` and `00-base.css`. `npm test` fails if any palette has text that is hard to read (WCAG AA). The favicon and share image follow the theme.
+`"theme"` in `content/site.json` is `splash`, `lagoon`, `cobalt`, `tangerine`, `bloom`, `emerald` or `sunrise`. Palettes live in `src/styles/60-themes.css` and `00-base.css`. `npm test` fails if any palette has text that is hard to read (WCAG AA). The favicon and share image follow the theme.
 
 ## Artwork and the catalogue slideshow
 - Artwork is generated, not uploaded. `art.seed` in `content/site.json` decides the pictures and which section gaps get one; `art.bands` is how many. Same seed, same result.
