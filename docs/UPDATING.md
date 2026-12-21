@@ -45,6 +45,7 @@ Files in `content/library/` (Markdown with a short header, like blog posts; copy
 `"theme"` in `content/site.json` is `splash`, `lagoon`, `cobalt`, `tangerine`, `bloom`, `emerald` or `sunrise`. Palettes live in `src/styles/60-themes.css` and `00-base.css`. `npm test` fails if any palette has text that is hard to read (WCAG AA). The favicon and share image follow the theme.
 
 ## Artwork and the catalogue slideshow
+The abstract bands under the hero and between sections are currently **off** (`art.heroBand` is false and `art.bands` is 0 in `content/site.json`). Set `heroBand` to true and `bands` to a number to bring them back.
 - Artwork is generated, not uploaded. `art.seed` in `content/site.json` decides the pictures and which section gaps get one; `art.bands` is how many. Same seed, same result.
 - The "From the catalogue" slideshow on the home page lists every project and every published post, shuffles them in the visitor's browser (up to 8 shown) and gives each card its own generated picture. Nothing to maintain: add a project or post and it joins the pool.
 - Flagship projects shown in full on the home page are the ones with `"featured": true` in `content/projects.json`.

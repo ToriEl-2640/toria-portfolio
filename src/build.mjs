@@ -36,10 +36,10 @@ const urls = [];
 {
   const ctx = makeCtx(content, '', true);
   const order = [['about', S.about], ['journey', S.journey], ['expertise', S.expertise], ['portfolio', S.portfolio], ['contribute', S.contribute], ['achievements', S.achievements]];
-  const artCfg = site.art || { seed: 1, bands: 0 };
+  const artCfg = site.art || { seed: 1, bands: 0, heroBand: false };
   const artSeed = artCfg.seed === 'build' ? Date.now() % 1e9 : Number(artCfg.seed) || 1;
   const gaps = new Map(pickGaps(order.map(([id]) => id), artCfg.bands, artSeed).map((g) => [g.after, g.seed]));
-  const body = html`${S.hero(ctx)}${S.art()}${S.snapshot(ctx)}${order.map(([id, fn]) => [fn(ctx), gaps.has(id) ? html`<div class="art-band art-band--gap" aria-hidden="true">${generateArt({ seed: gaps.get(id) })}</div>` : ''])}${S.contact(ctx)}`;
+  const body = html`${S.hero(ctx)}${artCfg.heroBand === false ? '' : S.art()}${S.snapshot(ctx)}${order.map(([id, fn]) => [fn(ctx), gaps.has(id) ? html`<div class="art-band art-band--gap" aria-hidden="true">${generateArt({ seed: gaps.get(id) })}</div>` : ''])}${S.contact(ctx)}`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.descriptor, url: ctx.abs(''),
     description: site.description, sameAs: site.social.filter((s) => s.url).map((s) => s.url),

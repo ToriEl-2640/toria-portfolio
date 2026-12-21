@@ -22,9 +22,10 @@
   ],
   "showPlaceholders": true,
   "art": {
+    "heroBand": false,
+    "bands": 0,
     "seed": 11,
-    "bands": 3,
-    "note": "Change seed to reshuffle the artwork and where it appears. Use \"build\" to reshuffle on every build."
+    "note": "The abstract artwork bands are switched off. To bring them back, tick heroBand and set bands to a number (for example 3). Change seed to reshuffle them."
   },
   "hero": {
     "greeting": "Hello, I'm",
